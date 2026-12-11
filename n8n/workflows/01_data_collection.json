@@ -1,0 +1,491 @@
+{
+  "name": "01 - MySivi Meta Ad Library Data Collection",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "n1-manual-trigger",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [140, 260],
+      "notes": "Starts data collection on demand for MySivi Meta Ad Library (India, Active)."
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 7
+            }
+          ]
+        }
+      },
+      "id": "n1-schedule-trigger",
+      "name": "Schedule Trigger (Weekly Optional)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [140, 440],
+      "disabled": true,
+      "notes": "Disabled by default to avoid unexpected Apify credit usage. Enable for automated weekly monitoring."
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cfg-mode",
+              "name": "data_mode",
+              "value": "demo",
+              "type": "string"
+            },
+            {
+              "id": "cfg-url",
+              "name": "target_ad_library_url",
+              "value": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=IN&is_targeted_country=false&media_type=all&q=%22MySivi%22&search_type=keyword_exact_phrase&sort_data[direction]=desc&sort_data[mode]=total_impressions",
+              "type": "string"
+            },
+            {
+              "id": "cfg-max",
+              "name": "max_ads",
+              "value": 20,
+              "type": "number"
+            },
+            {
+              "id": "cfg-actor",
+              "name": "apify_actor_id",
+              "value": "apify~facebook-ads-scraper",
+              "type": "string"
+            },
+            {
+              "id": "cfg-backend",
+              "name": "backend_url",
+              "value": "http://backend:8000",
+              "type": "string"
+            },
+            {
+              "id": "cfg-poll-sec",
+              "name": "poll_interval_seconds",
+              "value": 5,
+              "type": "number"
+            },
+            {
+              "id": "cfg-max-polls",
+              "name": "max_polls",
+              "value": 36,
+              "type": "number"
+            },
+            {
+              "id": "cfg-timeout-ms",
+              "name": "http_timeout_ms",
+              "value": 30000,
+              "type": "number"
+            },
+            {
+              "id": "cfg-exec-id",
+              "name": "execution_id",
+              "value": "={{ 'n8n_' + $execution.id }}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "id": "n1-config",
+      "name": "Configuration",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [380, 340],
+      "notes": "Editable workflow parameters (set data_mode='live' for Apify, backend_url='http://localhost:8000' if n8n runs outside Docker). No $env access required."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-live",
+              "leftValue": "={{ $json.data_mode }}",
+              "rightValue": "live",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "n1-if-live",
+      "name": "Is Live Apify Mode?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [600, 340],
+      "notes": "Routes to official Apify Actor API in live mode, or local demo dataset in demo mode."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ 'https://api.apify.com/v2/acts/' + $json.apify_actor_id.replace('/', '~') + '/runs' }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ urls: [{ url: $json.target_ad_library_url }], count: $json.max_ads, maxItems: $json.max_ads, scrapeAdDetails: true }) }}",
+        "options": {
+          "timeout": "={{ $json.http_timeout_ms }}"
+        }
+      },
+      "id": "n1-apify-start",
+      "name": "Start Apify Actor Run",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [840, 220],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "apify-header-auth",
+          "name": "Apify Bearer Auth"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput",
+      "notes": "Configure n8n Header Auth credential 'Apify Bearer Auth' (Name: Authorization, Value: Bearer <APIFY_API_TOKEN>)."
+    },
+    {
+      "parameters": {
+        "jsCode": "const input = $input.first().json;\nconst runId = input.data?.id || input.run_id || input.id;\nconst prevCount = Number(input.poll_count || 0);\nreturn [{\n  json: {\n    run_id: runId,\n    status: input.data?.status || input.status || 'READY',\n    defaultDatasetId: input.data?.defaultDatasetId || input.defaultDatasetId || null,\n    poll_count: prevCount,\n    max_polls: Number($('Configuration').item.json.max_polls || 36)\n  }\n}];"
+      },
+      "id": "n1-init-poll",
+      "name": "Init Poll State",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1060, 180]
+    },
+    {
+      "parameters": {
+        "amount": "={{ $('Configuration').item.json.poll_interval_seconds || 5 }}",
+        "unit": "seconds"
+      },
+      "id": "n1-wait-poll",
+      "name": "Wait Before Poll",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [1260, 180],
+      "notes": "Configurable poll interval before checking Apify Actor run status."
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ 'https://api.apify.com/v2/actor-runs/' + ($json.run_id || $json.data?.id) }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": "={{ $('Configuration').item.json.http_timeout_ms }}"
+        }
+      },
+      "id": "n1-apify-status",
+      "name": "Poll Apify Run Status",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1460, 180],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "apify-header-auth",
+          "name": "Apify Bearer Auth"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const resp = $input.first().json;\nconst prev = $('Wait Before Poll').first().json;\nconst nextCount = Number(prev.poll_count || 0) + 1;\nconst maxPolls = Number($('Configuration').item.json.max_polls || 36);\nreturn [{\n  json: {\n    run_id: resp.data?.id || prev.run_id,\n    status: resp.data?.status || 'UNKNOWN',\n    defaultDatasetId: resp.data?.defaultDatasetId || prev.defaultDatasetId,\n    poll_count: nextCount,\n    max_polls: maxPolls,\n    timed_out: nextCount >= maxPolls\n  }\n}];"
+      },
+      "id": "n1-inc-poll",
+      "name": "Increment Poll Counter",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1660, 180],
+      "notes": "Enforces configurable max_polls limit to prevent infinite polling loops."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "conditions": [
+            {
+              "id": "cond-done",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "SUCCEEDED",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "n1-if-succeeded",
+      "name": "Run Succeeded?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [1860, 180]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "conditions": [
+            {
+              "id": "cond-running",
+              "leftValue": "={{ ['READY', 'RUNNING'].includes($json.status) && !$json.timed_out }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "n1-if-still-running",
+      "name": "Still Running & Under Max Polls?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [1860, 360],
+      "notes": "Loops to Wait Before Poll only while READY/RUNNING and poll_count < max_polls; otherwise routes to Collection Error Handler."
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ 'https://api.apify.com/v2/datasets/' + $json.defaultDatasetId + '/items?clean=true&limit=' + $('Configuration').item.json.max_ads }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": "={{ $('Configuration').item.json.http_timeout_ms }}"
+        }
+      },
+      "id": "n1-fetch-dataset",
+      "name": "Fetch Apify Dataset",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [2100, 160],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "apify-header-auth",
+          "name": "Apify Bearer Auth"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Normalize raw Apify items into exact Section 3 schema, deduplicate, and flag missing fields.\nconst collectedAt = new Date().toISOString();\nconst rawItems = $input.all().map(i => i.json);\nconst seenIds = new Set();\nconst normalized = [];\nlet duplicatesRemoved = 0;\n\nfor (const raw of rawItems) {\n  const snap = raw.snapshot || {};\n  const adId = String(raw.ad_id || raw.ad_archive_id || raw.adArchiveID || raw.id || '').trim();\n  if (!adId || seenIds.has(adId)) {\n    if (adId && seenIds.has(adId)) duplicatesRemoved += 1;\n    continue;\n  }\n  seenIds.add(adId);\n\n  const primaryText = String(raw.primary_text || raw.body || snap.body?.text || '').trim();\n  const headline = String(raw.headline || raw.title || snap.title || '').trim();\n  const description = String(raw.description || snap.link_description || snap.caption || '').trim();\n  const cta = String(raw.cta || raw.cta_text || snap.cta_text || '').trim();\n  const videoUrl = raw.video_url || (Array.isArray(snap.videos) && snap.videos[0]?.video_hd_url) || null;\n  const imageUrl = raw.image_url || (Array.isArray(snap.images) && snap.images[0]?.original_image_url) || null;\n  const format = String(raw.format || snap.display_format || (videoUrl ? 'video' : imageUrl ? 'image' : 'unknown')).toLowerCase();\n  const mediaType = String(raw.media_type || (videoUrl ? 'video' : imageUrl ? 'image' : format)).toLowerCase();\n\n  normalized.push({\n    ad_id: adId,\n    page_name: String(raw.page_name || raw.pageName || snap.page_name || ''),\n    page_id: String(raw.page_id || raw.pageID || snap.page_id || ''),\n    ad_library_url: String(raw.ad_library_url || raw.adLibraryUrl || `https://www.facebook.com/ads/library/?id=${adId}`),\n    creative_url: String(raw.creative_url || snap.link_url || videoUrl || imageUrl || ''),\n    format,\n    primary_text: primaryText,\n    headline,\n    description,\n    cta,\n    start_date: String(raw.start_date || raw.startDate || ''),\n    end_date: raw.end_date || null,\n    is_active: raw.is_active !== undefined ? Boolean(raw.is_active) : true,\n    platforms: Array.isArray(raw.platforms || raw.publisher_platform) ? (raw.platforms || raw.publisher_platform) : [],\n    impressions_range: raw.impressions_range ?? null,\n    spend_range: raw.spend_range ?? null,\n    media_type: mediaType,\n    video_url: videoUrl,\n    image_url: imageUrl,\n    collected_at: collectedAt\n  });\n}\n\nreturn [{\n  json: {\n    execution_id: $('Configuration').item.json.execution_id,\n    mode: 'live',\n    duplicates_removed: duplicatesRemoved,\n    ads: normalized\n  }\n}];"
+      },
+      "id": "n1-normalize-dedup",
+      "name": "Normalize & Deduplicate",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [2340, 160],
+      "notes": "Maps Apify fields to exact NormalizedAd schema without inventing impressions or spend."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Configuration').item.json.backend_url + '/api/collect/store' }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "n1-save-dataset",
+      "name": "Save Dataset to Backend",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [2560, 160],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.backend_url + '/api/collect' }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ mode: 'demo' }) }}",
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "n1-demo-collect",
+      "name": "Load Demo Ads (No API Cost)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [840, 500],
+      "onError": "continueErrorOutput",
+      "notes": "Loads 7 clearly labelled synthetic ads from data/demo_ads.json with zero paid API calls."
+    },
+    {
+      "parameters": {
+        "jsCode": "const err = $input.first()?.json || {};\nconst timeoutNote = err.timed_out ? `Polling timed out after ${err.poll_count}/${err.max_polls} checks.` : '';\nreturn [{\n  json: {\n    status: 'failed',\n    stage: '01_data_collection',\n    message: timeoutNote || err.message || err.error?.message || `Collection failed (status: ${err.status || 'unknown'}). Use Manual JSON Import (/api/import) or Demo Mode.`,\n    timestamp: new Date().toISOString()\n  }\n}];"
+      },
+      "id": "n1-error-handler",
+      "name": "Collection Error Handler",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [2180, 480]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "sum-stage",
+              "name": "workflow",
+              "value": "01_data_collection",
+              "type": "string"
+            },
+            {
+              "id": "sum-exec",
+              "name": "execution_id",
+              "value": "={{ $json.execution_id || $json.execution_summary?.execution_id || $('Configuration').item.json.execution_id }}",
+              "type": "string"
+            },
+            {
+              "id": "sum-mode",
+              "name": "mode",
+              "value": "={{ $json.mode || $json.execution_summary?.mode || $('Configuration').item.json.data_mode }}",
+              "type": "string"
+            },
+            {
+              "id": "sum-count",
+              "name": "ads_collected",
+              "value": "={{ $json.ads_stored ?? $json.execution_summary?.ads_collected ?? 0 }}",
+              "type": "number"
+            },
+            {
+              "id": "sum-status",
+              "name": "status",
+              "value": "completed",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "id": "n1-summary",
+      "name": "Execution Summary",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [2780, 320]
+    },
+    {
+      "parameters": {
+        "content": "## Workflow A: Data Collection (MySivi Meta Ad Library)\n- **Triggers**: Manual Trigger + optional Weekly Schedule Trigger.\n- **Credentials**: Uses n8n's `httpHeaderAuth` credential (`Apify Bearer Auth`)—never raw `$env` secrets in Code nodes.\n- **Safety**: Configurable `max_polls` (36) + `poll_interval_seconds` (5) prevents infinite loops; failures route to `Collection Error Handler`.",
+        "height": 180,
+        "width": 480
+      },
+      "id": "n1-note",
+      "name": "Workflow A Notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [140, 40]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [[{"node": "Configuration", "type": "main", "index": 0}]]
+    },
+    "Schedule Trigger (Weekly Optional)": {
+      "main": [[{"node": "Configuration", "type": "main", "index": 0}]]
+    },
+    "Configuration": {
+      "main": [[{"node": "Is Live Apify Mode?", "type": "main", "index": 0}]]
+    },
+    "Is Live Apify Mode?": {
+      "main": [
+        [{"node": "Start Apify Actor Run", "type": "main", "index": 0}],
+        [{"node": "Load Demo Ads (No API Cost)", "type": "main", "index": 0}]
+      ]
+    },
+    "Start Apify Actor Run": {
+      "main": [
+        [{"node": "Init Poll State", "type": "main", "index": 0}],
+        [{"node": "Collection Error Handler", "type": "main", "index": 0}]
+      ]
+    },
+    "Init Poll State": {
+      "main": [[{"node": "Wait Before Poll", "type": "main", "index": 0}]]
+    },
+    "Wait Before Poll": {
+      "main": [[{"node": "Poll Apify Run Status", "type": "main", "index": 0}]]
+    },
+    "Poll Apify Run Status": {
+      "main": [
+        [{"node": "Increment Poll Counter", "type": "main", "index": 0}],
+        [{"node": "Collection Error Handler", "type": "main", "index": 0}]
+      ]
+    },
+    "Increment Poll Counter": {
+      "main": [[{"node": "Run Succeeded?", "type": "main", "index": 0}]]
+    },
+    "Run Succeeded?": {
+      "main": [
+        [{"node": "Fetch Apify Dataset", "type": "main", "index": 0}],
+        [{"node": "Still Running & Under Max Polls?", "type": "main", "index": 0}]
+      ]
+    },
+    "Still Running & Under Max Polls?": {
+      "main": [
+        [{"node": "Wait Before Poll", "type": "main", "index": 0}],
+        [{"node": "Collection Error Handler", "type": "main", "index": 0}]
+      ]
+    },
+    "Fetch Apify Dataset": {
+      "main": [
+        [{"node": "Normalize & Deduplicate", "type": "main", "index": 0}],
+        [{"node": "Collection Error Handler", "type": "main", "index": 0}]
+      ]
+    },
+    "Normalize & Deduplicate": {
+      "main": [[{"node": "Save Dataset to Backend", "type": "main", "index": 0}]]
+    },
+    "Save Dataset to Backend": {
+      "main": [
+        [{"node": "Execution Summary", "type": "main", "index": 0}],
+        [{"node": "Collection Error Handler", "type": "main", "index": 0}]
+      ]
+    },
+    "Load Demo Ads (No API Cost)": {
+      "main": [
+        [{"node": "Execution Summary", "type": "main", "index": 0}],
+        [{"node": "Collection Error Handler", "type": "main", "index": 0}]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "versionId": "mysivi-wf-01-v2",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

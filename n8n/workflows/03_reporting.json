@@ -1,0 +1,266 @@
+{
+  "name": "03 - MySivi Ranking, Insights & PDF Reporting",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "n3-manual-trigger",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [140, 260]
+    },
+    {
+      "parameters": {},
+      "id": "n3-exec-trigger",
+      "name": "Execute Workflow Trigger",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [140, 420]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "n3-cfg-backend",
+              "name": "backend_url",
+              "value": "http://backend:8000",
+              "type": "string"
+            },
+            {
+              "id": "n3-cfg-mode",
+              "name": "data_mode",
+              "value": "demo",
+              "type": "string"
+            },
+            {
+              "id": "n3-cfg-exec",
+              "name": "execution_id",
+              "value": "={{ 'n8n_' + $execution.id }}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "id": "n3-config",
+      "name": "Reporting Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [360, 340],
+      "notes": "No $env usage; backend reads GEMINI_API_KEY from its own .env when use_gemini=true."
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $json.backend_url + '/api/latest' }}",
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "n3-read-analysed",
+      "name": "Read Analysed Ads",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [580, 340],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Deterministic programmatic ranking check & aggregate metrics pre-check.\nconst payload = $input.first().json;\nconst cfg = $('Reporting Config').item.json;\nconst ads = Array.isArray(payload.ads) ? payload.ads : [];\nif (ads.length === 0) {\n  return [{\n    json: {\n      has_records: false,\n      mode: cfg.data_mode,\n      records: []\n    }\n  }];\n}\nconst ranked = [...ads].sort((a, b) => (b.total_creative_score - a.total_creative_score) || a.ad.ad_id.localeCompare(b.ad.ad_id));\nranked.forEach((r, idx) => { r.rank = idx + 1; });\n\nconst mode = payload.execution_summary?.mode || cfg.data_mode;\nreturn [{\n  json: {\n    has_records: true,\n    execution_id: cfg.execution_id,\n    mode,\n    use_gemini: mode !== 'demo',\n    records: ranked\n  }\n}];"
+      },
+      "id": "n3-rank-aggregate",
+      "name": "Deterministic Ranking & Aggregate",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [820, 320],
+      "notes": "Sorts ads deterministically by 0-100 creative score; never lets LLM arbitrarily pick winner."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "conditions": [
+            {
+              "id": "cond-has-records",
+              "leftValue": "={{ $json.has_records }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "n3-if-records",
+      "name": "Has Analysed Ads?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [1060, 320]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Reporting Config').item.json.backend_url + '/api/report' }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ execution_id: $json.execution_id, mode: $json.mode, records: $json.records, use_gemini: $json.use_gemini }) }}",
+        "options": {
+          "timeout": 45000
+        }
+      },
+      "id": "n3-generate-report",
+      "name": "Synthesize Insights & Export PDF/JSON/CSV",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1320, 240],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Reporting Config').item.json.backend_url + '/api/run-pipeline' }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ mode: $('Reporting Config').item.json.data_mode }) }}",
+        "options": {
+          "timeout": 45000
+        }
+      },
+      "id": "n3-run-full-fallback",
+      "name": "Run Full Pipeline (Cold Start)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1320, 440],
+      "onError": "continueErrorOutput",
+      "notes": "If no analysed ads existed yet in SQLite, runs the complete pipeline safely for the configured mode."
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "out-exec",
+              "name": "execution_id",
+              "value": "={{ $json.execution_summary.execution_id }}",
+              "type": "string"
+            },
+            {
+              "id": "out-winner",
+              "name": "winner_ad_id",
+              "value": "={{ $json.aggregate_insights?.best_ad?.winner_ad_id || 'N/A' }}",
+              "type": "string"
+            },
+            {
+              "id": "out-score",
+              "name": "winner_score",
+              "value": "={{ $json.aggregate_insights?.best_ad?.total_creative_score || 0 }}",
+              "type": "number"
+            },
+            {
+              "id": "out-pdf",
+              "name": "pdf_report_path",
+              "value": "={{ $json.execution_summary.pdf_report_path }}",
+              "type": "string"
+            },
+            {
+              "id": "out-json",
+              "name": "json_export_path",
+              "value": "={{ $json.execution_summary.json_export_path }}",
+              "type": "string"
+            },
+            {
+              "id": "out-csv",
+              "name": "csv_export_path",
+              "value": "={{ $json.execution_summary.csv_export_path }}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "id": "n3-summary",
+      "name": "Return Execution Summary",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [1620, 320]
+    },
+    {
+      "parameters": {
+        "jsCode": "const err = $input.first()?.json || {};\nreturn [{\n  json: {\n    status: 'failed',\n    stage: '03_reporting',\n    message: err.message || err.detail || err.error?.message || 'Reporting stage failed while reading analysed ads or generating exports.',\n    timestamp: new Date().toISOString()\n  }\n}];"
+      },
+      "id": "n3-error-handler",
+      "name": "Reporting Error Handler",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1620, 560]
+    },
+    {
+      "parameters": {
+        "content": "## Workflow C: Ranking, Insights & PDF Reporting\n- Reads analysed ads from SQLite (persisted by Workflow B) or runs cold-start pipeline.\n- Deterministically verifies ranking by Creative Quality Score (0-100).\n- Routes all HTTP errors cleanly to `Reporting Error Handler`.",
+        "height": 170,
+        "width": 460
+      },
+      "id": "n3-note",
+      "name": "Workflow C Notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [140, 40]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [[{"node": "Reporting Config", "type": "main", "index": 0}]]
+    },
+    "Execute Workflow Trigger": {
+      "main": [[{"node": "Reporting Config", "type": "main", "index": 0}]]
+    },
+    "Reporting Config": {
+      "main": [[{"node": "Read Analysed Ads", "type": "main", "index": 0}]]
+    },
+    "Read Analysed Ads": {
+      "main": [
+        [{"node": "Deterministic Ranking & Aggregate", "type": "main", "index": 0}],
+        [{"node": "Reporting Error Handler", "type": "main", "index": 0}]
+      ]
+    },
+    "Deterministic Ranking & Aggregate": {
+      "main": [[{"node": "Has Analysed Ads?", "type": "main", "index": 0}]]
+    },
+    "Has Analysed Ads?": {
+      "main": [
+        [{"node": "Synthesize Insights & Export PDF/JSON/CSV", "type": "main", "index": 0}],
+        [{"node": "Run Full Pipeline (Cold Start)", "type": "main", "index": 0}]
+      ]
+    },
+    "Synthesize Insights & Export PDF/JSON/CSV": {
+      "main": [
+        [{"node": "Return Execution Summary", "type": "main", "index": 0}],
+        [{"node": "Reporting Error Handler", "type": "main", "index": 0}]
+      ]
+    },
+    "Run Full Pipeline (Cold Start)": {
+      "main": [
+        [{"node": "Return Execution Summary", "type": "main", "index": 0}],
+        [{"node": "Reporting Error Handler", "type": "main", "index": 0}]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "versionId": "mysivi-wf-03-v2",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": []
+}

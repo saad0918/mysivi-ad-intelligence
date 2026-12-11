@@ -1,0 +1,52 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: mysivi-backend
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    env_file:
+      - .env
+    environment:
+      - DATA_MODE=${DATA_MODE:-demo}
+      - BACKEND_URL=http://backend:8000
+    volumes:
+      - ./data:/app/data
+      - ./reports:/app/reports
+      - ./exports:/app/exports
+    restart: unless-stopped
+
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:latest
+    container_name: mysivi-n8n
+    ports:
+      - "${N8N_PORT:-5678}:5678"
+    environment:
+      - N8N_BASIC_AUTH_ACTIVE=${N8N_BASIC_AUTH_ACTIVE:-false}
+      - N8N_ENCRYPTION_KEY=${N8N_ENCRYPTION_KEY:-mysivi-local-dev-encryption-key}
+      - N8N_BLOCK_ENV_ACCESS_IN_NODE=true
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ./n8n/workflows:/workflows:ro
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  dashboard:
+    image: node:20-alpine
+    container_name: mysivi-dashboard
+    working_dir: /app
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0 --port 5173"
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_URL=http://localhost:8000
+    volumes:
+      - ./dashboard:/app
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  n8n_data:

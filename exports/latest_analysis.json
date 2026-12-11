@@ -1,0 +1,1701 @@
+{
+  "execution_summary": {
+    "execution_id": "exec_64654634d3",
+    "mode": "demo",
+    "started_at": "2026-12-11T10:38:09.708504+00:00",
+    "completed_at": "2026-12-11T10:38:09.730040+00:00",
+    "status": "completed",
+    "ads_collected": 7,
+    "ads_deduplicated": 0,
+    "ads_analysed": 7,
+    "error_count": 0,
+    "warnings": [],
+    "errors": [],
+    "raw_file_path": "C:\\Users\\saada\\.gemini\\antigravity\\scratch\\mysivi-ad-intelligence\\data\\raw\\raw_exec_64654634d3.json",
+    "normalized_file_path": "C:\\Users\\saada\\.gemini\\antigravity\\scratch\\mysivi-ad-intelligence\\data\\normalized\\normalized_exec_64654634d3.json",
+    "pdf_report_path": "C:\\Users\\saada\\.gemini\\antigravity\\scratch\\mysivi-ad-intelligence\\reports\\mysivi_ad_intelligence_exec_64654634d3.pdf",
+    "json_export_path": "C:\\Users\\saada\\.gemini\\antigravity\\scratch\\mysivi-ad-intelligence\\exports\\mysivi_analysis_exec_64654634d3.json",
+    "csv_export_path": "C:\\Users\\saada\\.gemini\\antigravity\\scratch\\mysivi-ad-intelligence\\exports\\mysivi_ads_exec_64654634d3.csv"
+  },
+  "aggregate_insights": {
+    "total_ads_analysed": 7,
+    "average_creative_score": 76.36,
+    "best_ad": {
+      "winner_ad_id": "DEMO_MYSIVI_001",
+      "ad_library_url": "https://www.facebook.com/ads/library/?id=DEMO_MYSIVI_001",
+      "page_name": "MySivi (Synthetic Demo)",
+      "creative_format": "Demo Video",
+      "hook": "Interview mein English bolte waqt atak jaate ho?",
+      "body": "Ab roz sirf 15 minute MySivi AI Speaking Partner ke saath practice karo — bina kisi judgment ke! Instant grammar feedback, pronunciation score, aur real-life office roleplays. Start your free 7-day speaking trial today.",
+      "cta": "Download",
+      "total_creative_score": 90.0,
+      "criterion_breakdown": [
+        {
+          "criterion_key": "hook_clarity",
+          "criterion_name": "A. Hook clarity and attention potential",
+          "score": 19.0,
+          "max_score": 20.0,
+          "rationale": "Evaluated hook specificity, pattern-interrupt phrasing, and opening visual cue.",
+          "evidence": [
+            "Interview mein English bolte waqt atak jaate ho?"
+          ]
+        },
+        {
+          "criterion_key": "value_proposition",
+          "criterion_name": "B. Value proposition clarity",
+          "score": 13.5,
+          "max_score": 15.0,
+          "rationale": "Evaluated clarity of product mechanism (AI speaking partner) and tangible outcome.",
+          "evidence": [
+            "Speak English Confidently in 15 Mins/Day"
+          ]
+        },
+        {
+          "criterion_key": "audience_relevance",
+          "criterion_name": "C. Audience relevance",
+          "score": 13.5,
+          "max_score": 15.0,
+          "rationale": "Evaluated specificity of Indian learner persona and real-life speaking scenario.",
+          "evidence": [
+            "Job seekers preparing for English interviews in India"
+          ]
+        },
+        {
+          "criterion_key": "persuasive_structure",
+          "criterion_name": "D. Persuasive structure",
+          "score": 13.5,
+          "max_score": 15.0,
+          "rationale": "Evaluated problem -> mechanism -> proof/offer progression.",
+          "evidence": [
+            "Offer: 7-day free trial",
+            "Angle: Interview Readiness & Career Confidence"
+          ]
+        },
+        {
+          "criterion_key": "cta_clarity",
+          "criterion_name": "E. CTA clarity",
+          "score": 9.0,
+          "max_score": 10.0,
+          "rationale": "Evaluated presence of explicit button CTA and friction-reducing next step.",
+          "evidence": [
+            "Button CTA: Download"
+          ]
+        },
+        {
+          "criterion_key": "trust_and_proof",
+          "criterion_name": "F. Trust and proof",
+          "score": 8.5,
+          "max_score": 10.0,
+          "rationale": "Evaluated demonstrable UI proof, learner transformation story, or social proof.",
+          "evidence": [
+            "Proof type observed: Product Demonstration"
+          ]
+        },
+        {
+          "criterion_key": "creative_originality",
+          "criterion_name": "G. Creative originality",
+          "score": 8.5,
+          "max_score": 10.0,
+          "rationale": "Evaluated format differentiation and contrast vs generic English-learning ads.",
+          "evidence": [
+            "Format: Demo Video"
+          ]
+        },
+        {
+          "criterion_key": "message_simplicity",
+          "criterion_name": "H. Message simplicity",
+          "score": 4.5,
+          "max_score": 5.0,
+          "rationale": "Evaluated scannability, word count balance, and single core takeaway.",
+          "evidence": [
+            "Primary text word count: 44"
+          ]
+        }
+      ],
+      "why_it_ranked_first": "Ranked #1 deterministically with 90.0/100. Led on A. Hook clarity and attention potential (19.0/20.0) and B. Value proposition clarity (13.5/15.0).",
+      "what_competitors_can_learn": [
+        "Specific relatable opening hook targeting spoken hesitation.",
+        "Incorporates product demonstration to reinforce credibility.",
+        "Explicit 'Download' CTA matches funnel intent."
+      ],
+      "potential_weaknesses": [
+        "Observable creative gap: relies on qualitative demo/story without quantitative learner counts or third-party social proof.",
+        "Observability limitation (not a creative flaw): Analyzed synthetic demo storyboard/transcript fixture; no raw MP4 stream watched. Campaign metrics (CTR, CPA, conversions) are also unavailable in Meta Ad Library."
+      ],
+      "recommended_experiment": "Test adding a verified user rating or concrete learner milestone badge alongside the primary demo."
+    },
+    "top_ads": [
+      {
+        "rank": 1,
+        "ad_id": "DEMO_MYSIVI_001",
+        "page_name": "MySivi (Synthetic Demo)",
+        "creative_format": "Demo Video",
+        "hook": "Interview mein English bolte waqt atak jaate ho?",
+        "cta": "Download",
+        "marketing_angle": "Interview Readiness & Career Confidence",
+        "funnel_stage": "Conversion",
+        "language": "Hinglish",
+        "total_creative_score": 90.0,
+        "ad_library_url": "https://www.facebook.com/ads/library/?id=DEMO_MYSIVI_001",
+        "is_synthetic": true
+      },
+      {
+        "rank": 2,
+        "ad_id": "DEMO_MYSIVI_004",
+        "page_name": "MySivi (Synthetic Demo)",
+        "creative_format": "Testimonial Video",
+        "hook": "'Main Jaipur se hoon aur pehle client calls pe bolne se darti thi.' Dekhiye kaise Riya ne MySivi ke daily AI roleplay sessions se apni hesitation door ki aur apna dream remote job clear kiya.",
+        "cta": "Install Now",
+        "marketing_angle": "Workplace Fluency & Professional Growth",
+        "funnel_stage": "Conversion",
+        "language": "Hinglish",
+        "total_creative_score": 87.0,
+        "ad_library_url": "https://www.facebook.com/ads/library/?id=DEMO_MYSIVI_004",
+        "is_synthetic": true
+      },
+      {
+        "rank": 3,
+        "ad_id": "DEMO_MYSIVI_002",
+        "page_name": "MySivi (Synthetic Demo)",
+        "creative_format": "Static Image",
+        "hook": "Great ideas shouldn't stay silent in team meetings.",
+        "cta": "Learn More",
+        "marketing_angle": "Workplace Fluency & Professional Growth",
+        "funnel_stage": "Consideration",
+        "language": "English",
+        "total_creative_score": 82.0,
+        "ad_library_url": "https://www.facebook.com/ads/library/?id=DEMO_MYSIVI_002",
+        "is_synthetic": true
+      }
+    ],
+    "bottom_ads": [
+      {
+        "rank": 7,
+        "ad_id": "DEMO_MYSIVI_007",
+        "page_name": "MySivi (Synthetic Demo)",
+        "creative_format": "Static Image",
+        "hook": "Improve your English speaking with MySivi app.",
+        "cta": "Not identifiable",
+        "marketing_angle": "Generic Practice Reminder",
+        "funnel_stage": "Not identifiable",
+        "language": "English",
+        "total_creative_score": 53.0,
+        "ad_library_url": "https://www.facebook.com/ads/library/?id=DEMO_MYSIVI_007",
+        "is_synthetic": true
+      },
+      {
+        "rank": 6,
+        "ad_id": "DEMO_MYSIVI_006",
+        "page_name": "MySivi (Synthetic Demo)",
+        "creative_format": "Video",
+        "hook": "Ever translated a sentence in your head three times before staying quiet?",
+        "cta": "Watch More",
+        "marketing_angle": "Generic Practice Reminder",
+        "funnel_stage": "Awareness",
+        "language": "English",
+        "total_creative_score": 69.0,
+        "ad_library_url": "https://www.facebook.com/ads/library/?id=DEMO_MYSIVI_006",
+        "is_synthetic": true
+      },
+      {
+        "rank": 5,
+        "ad_id": "DEMO_MYSIVI_005",
+        "page_name": "MySivi (Synthetic Demo)",
+        "creative_format": "Static Image",
+        "hook": "Still memorizing 500 vocabulary flashcards that you forget during real conversations?",
+        "cta": "Get Offer",
+        "marketing_angle": "Active AI Speaking vs Passive Learning",
+        "funnel_stage": "Conversion",
+        "language": "English",
+        "total_creative_score": 73.0,
+        "ad_library_url": "https://www.facebook.com/ads/library/?id=DEMO_MYSIVI_005",
+        "is_synthetic": true
+      }
+    ],
+    "common_winning_patterns": [
+      "Top-scoring ads frequently open with 'Question / Pain-Point Hook' hooks (1/3 top-half ads).",
+      "Dominant persuasion angle among top scorers: 'Workplace Fluency & Professional Growth' (2/3 top-half ads).",
+      "Higher-scoring creatives include explicit proof ('Product Demonstration', 1/3 top-half ads)."
+    ],
+    "most_frequent_hooks": [
+      {
+        "label": "Question / Pain-Point Hook",
+        "count": 4
+      },
+      {
+        "label": "Benefit / Statement Hook",
+        "count": 2
+      },
+      {
+        "label": "Story / Testimonial Hook",
+        "count": 1
+      }
+    ],
+    "most_frequent_ctas": [
+      {
+        "label": "Download",
+        "count": 1
+      },
+      {
+        "label": "Install Now",
+        "count": 1
+      },
+      {
+        "label": "Learn More",
+        "count": 1
+      },
+      {
+        "label": "Sign Up",
+        "count": 1
+      },
+      {
+        "label": "Get Offer",
+        "count": 1
+      }
+    ],
+    "audience_positioning_patterns": [
+      "Working professionals handling office meetings and client calls (2 ads)",
+      "General English learners in India (2 ads)",
+      "Job seekers preparing for English interviews in India (1 ads)",
+      "Indian learners with basic grammar seeking spoken confidence (1 ads)"
+    ],
+    "creative_format_distribution": {
+      "Demo Video": 1,
+      "Testimonial Video": 1,
+      "Static Image": 3,
+      "Carousel": 1,
+      "Video": 1
+    },
+    "marketing_angle_distribution": {
+      "Interview Readiness & Career Confidence": 1,
+      "Workplace Fluency & Professional Growth": 2,
+      "Structured Step-by-Step Fluency": 1,
+      "Active AI Speaking vs Passive Learning": 1,
+      "Generic Practice Reminder": 2
+    },
+    "funnel_stage_distribution": {
+      "Conversion": 4,
+      "Consideration": 1,
+      "Awareness": 1,
+      "Not identifiable": 1
+    },
+    "language_distribution": {
+      "Hinglish": 3,
+      "English": 4
+    },
+    "creative_gaps_and_opportunities": [
+      "4/7 ads lack concrete social proof, user metrics, or live demos.",
+      "1/7 ads have no identifiable CTA.",
+      "Carousel / multi-card educational breakdowns are underrepresented relative to single-asset ads."
+    ],
+    "growth_recommendations": [
+      {
+        "id": "REC_01",
+        "area": "Social Proof & Outcome Verification",
+        "observed_pattern": "4 of 7 analysed ads lack explicit proof mechanisms (no demo clip, learner outcome, or third-party rating).",
+        "supporting_ad_ids": [
+          "DEMO_MYSIVI_003",
+          "DEMO_MYSIVI_005",
+          "DEMO_MYSIVI_006",
+          "DEMO_MYSIVI_007"
+        ],
+        "marketing_hypothesis": "HYPOTHESIS: Adding observable proof (a 5-second live AI pronunciation feedback clip or specific learner improvement story) may reduce skepticism among Indian English learners.",
+        "suggested_experiment": "A/B test the current top-scoring ad copy against a variant inserting a 5-second UI screen capture of instant grammar + fluency scoring.",
+        "proposed_creative_hook": "Watch AI fix a real interview answer in 10 seconds — no teacher judgment.",
+        "proposed_cta": "Try Free",
+        "success_metric": "Thumbstop rate (3-second video views / impressions) and App Install CVR",
+        "why_it_might_work": "Language learners often distrust generic 'speak fluent English' promises; showing the actual conversational feedback loop makes the mechanism concrete.",
+        "confidence_level": "medium",
+        "is_hypothesis": true
+      },
+      {
+        "id": "REC_02",
+        "area": "Bilingual Hinglish Localization",
+        "observed_pattern": "Hinglish/Hindi ads (3) averaged 85.8/100 creative score vs 69.2/100 for English-only ads (4).",
+        "supporting_ad_ids": [
+          "DEMO_MYSIVI_001",
+          "DEMO_MYSIVI_004",
+          "DEMO_MYSIVI_003",
+          "DEMO_MYSIVI_002",
+          "DEMO_MYSIVI_005"
+        ],
+        "marketing_hypothesis": "HYPOTHESIS: Opening hooks in conversational Hinglish with clear English headline reinforcement may improve relatability for Tier-2/3 career and interview segments.",
+        "suggested_experiment": "Run a matched-creative split test keeping visuals identical while swapping English-only opening copy for conversational Hinglish captions.",
+        "proposed_creative_hook": "Interview mein answer aata hai, par English bolte waqt atak jaate ho?",
+        "proposed_cta": "Download",
+        "success_metric": "Link CTR and Cost per First Speaking Session Completed",
+        "why_it_might_work": "Learners struggling with spoken English confidence often process emotional hooks faster in conversational Hinglish before transitioning into English practice.",
+        "confidence_level": "medium",
+        "is_hypothesis": true
+      },
+      {
+        "id": "REC_03",
+        "area": "Low-Friction Offer & CTA Clarity",
+        "observed_pattern": "1 ad(s) scored below 7/10 on CTA clarity or lacked a clear risk-free trial offer.",
+        "supporting_ad_ids": [
+          "DEMO_MYSIVI_007"
+        ],
+        "marketing_hypothesis": "HYPOTHESIS: Pairing a direct action CTA ('Install Now' / 'Sign Up') with a specific micro-commitment ('3-minute fluency check' or 'first AI roleplay free') may lift click-to-trial conversion.",
+        "suggested_experiment": "Replace generic 'Learn More' / missing CTAs with a 3-minute free fluency check landing experience.",
+        "proposed_creative_hook": "Check your English fluency score in 3 minutes — private AI practice, zero judgment.",
+        "proposed_cta": "Sign Up",
+        "success_metric": "Landing Page -> Trial Activation Rate",
+        "why_it_might_work": "Lowering perceived commitment from 'learn English' to a 3-minute diagnostic reduces friction.",
+        "confidence_level": "high",
+        "is_hypothesis": true
+      },
+      {
+        "id": "REC_04",
+        "area": "Differentiation & Format Expansion (AI Roleplay vs Passive Apps)",
+        "observed_pattern": "Only 1 carousel/step-by-step breakdown observed across 7 ads; most creatives focus on single-frame pain points.",
+        "supporting_ad_ids": [
+          "DEMO_MYSIVI_001",
+          "DEMO_MYSIVI_004",
+          "DEMO_MYSIVI_002",
+          "DEMO_MYSIVI_003"
+        ],
+        "marketing_hypothesis": "HYPOTHESIS: Explicitly contrasting active AI voice roleplay (interview/client-call simulation) against passive flashcard tapping in carousel or split-screen video ads may improve high-intent signups.",
+        "suggested_experiment": "Launch a 4-card carousel or 20s split-screen Reels ad contrasting 'Tap Vocabulary Quizzes' vs 'Speak in Live AI Office Roleplays'.",
+        "proposed_creative_hook": "Grammar rules yaad hain, par client call pe bolna mushkil lagta hai?",
+        "proposed_cta": "Try Free",
+        "success_metric": "Cost per Activated Trial User & Day-1 Speaking Session Retention",
+        "why_it_might_work": "Positions MySivi specifically around active speaking output rather than competing head-on with generic quiz apps.",
+        "confidence_level": "medium",
+        "is_hypothesis": true
+      }
+    ],
+    "ranking_methodology_note": "Ranked deterministically by Creative Quality Score (0-100) only because Meta Ad Library impression ranges were unavailable in the collected dataset. Creative Quality Score is a heuristic, NOT actual conversion performance."
+  },
+  "ads": [
+    {
+      "ad": {
+        "ad_id": "DEMO_MYSIVI_001",
+        "page_name": "MySivi (Synthetic Demo)",
+        "page_id": "DEMO_PAGE_1001",
+        "ad_library_url": "https://www.facebook.com/ads/library/?id=DEMO_MYSIVI_001",
+        "creative_url": "https://example.invalid/demo-creatives/mysivi-001-video",
+        "format": "video",
+        "primary_text": "[SYNTHETIC DEMO] Interview mein English bolte waqt atak jaate ho? Ab roz sirf 15 minute MySivi AI Speaking Partner ke saath practice karo — bina kisi judgment ke! Instant grammar feedback, pronunciation score, aur real-life office roleplays. Start your free 7-day speaking trial today.",
+        "headline": "Speak English Confidently in 15 Mins/Day",
+        "description": "AI English Tutor built for Indian learners. Try free for 7 days.",
+        "cta": "Download",
+        "start_date": "2026-10-15",
+        "end_date": null,
+        "is_active": true,
+        "platforms": [
+          "facebook",
+          "instagram",
+          "reels"
+        ],
+        "impressions_range": null,
+        "spend_range": null,
+        "media_type": "video",
+        "video_url": null,
+        "image_url": null,
+        "collected_at": "2026-12-11T10:38:09.709504+00:00"
+      },
+      "is_synthetic": true,
+      "source_label": "demo_synthetic",
+      "missing_fields": [],
+      "observed_facts": {
+        "primary_text_present": true,
+        "headline_present": true,
+        "cta_present": true,
+        "media_class": "video",
+        "ocr_extracted": false,
+        "video_coverage": "partial_frames_or_transcript",
+        "missing_fields": [],
+        "limitations": [
+          "Analyzed synthetic demo storyboard/transcript fixture; no raw MP4 stream watched."
+        ]
+      },
+      "analysis": {
+        "ad_id": "DEMO_MYSIVI_001",
+        "hook": "Interview mein English bolte waqt atak jaate ho?",
+        "body": "Ab roz sirf 15 minute MySivi AI Speaking Partner ke saath practice karo — bina kisi judgment ke! Instant grammar feedback, pronunciation score, aur real-life office roleplays. Start your free 7-day speaking trial today.",
+        "cta": "Download",
+        "hook_type": "Question / Pain-Point Hook",
+        "marketing_angle": "Interview Readiness & Career Confidence",
+        "target_audience": "Job seekers preparing for English interviews in India",
+        "pain_point": "Getting stuck or nervous while speaking English in interviews",
+        "value_proposition": "Speak English Confidently in 15 Mins/Day",
+        "emotional_trigger": "Fear of hesitation / Aspiration for confidence",
+        "funnel_stage": "Conversion",
+        "proof_type": "Product Demonstration",
+        "offer": "7-day free trial",
+        "language": "Hinglish",
+        "creative_format": "Demo Video",
+        "creative_strengths": [
+          "Specific relatable opening hook targeting spoken hesitation.",
+          "Incorporates product demonstration to reinforce credibility.",
+          "Explicit 'Download' CTA matches funnel intent."
+        ],
+        "creative_weaknesses": [
+          "Observable creative gap: relies on qualitative demo/story without quantitative learner counts or third-party social proof.",
+          "Observability limitation (not a creative flaw): Analyzed synthetic demo storyboard/transcript fixture; no raw MP4 stream watched. Campaign metrics (CTR, CPA, conversions) are also unavailable in Meta Ad Library."
+        ],
+        "potential_improvements": [
+          "Test adding a verified user rating or concrete learner milestone badge alongside the primary demo."
+        ],
+        "video_insights": {
+          "analysis_coverage": "partial_frames_or_transcript",
+          "opening_3s_hook": "0-3s: Close-up split screen showing a nervous candidate pausing during a video job interview with overlay text: 'Know the answer, but stuck on English?'",
+          "visual_hook": "High-contrast Hinglish caption pop-up with red hesitation waveform turning into smooth green waveform.",
+          "scene_changes_and_storytelling": "0-3s Problem hesitation -> 3-10s User opens MySivi app and speaks into AI interview simulator -> 10-20s Live pronunciation & grammar correction overlay -> 20-28s Confident interview scene + 7-day free trial end card.",
+          "product_demonstration": "Screen recording of AI voice conversation mode correcting 'I am having two years experience' to 'I have two years of experience' with pronunciation score 88/100.",
+          "spoken_cta": "Abhi MySivi download karo aur 7 din free practice shuru karo.",
+          "on_screen_cta": "Start 7-Day Free Trial - Download Now",
+          "pacing_and_structure": "Fast-paced problem-solution-demo structure with 4 distinct scenes across 28 seconds.",
+          "subtitles_and_text_overlays": "Bilingual Hinglish bold subtitles throughout the full video plus UI highlight callouts.",
+          "closing_frame_and_conversion": "App store badges + '7-Day Free Trial | No Judgment AI Tutor' + Download button.",
+          "frames_extracted": 0,
+          "transcript_available": true,
+          "limitations": "Analyzed synthetic demo storyboard/transcript fixture; no raw MP4 stream watched."
+        },
+        "confidence": 0.85,
+        "evidence": [
+          "Hook copy: \"Interview mein English bolte waqt atak jaate ho?\"",
+          "Headline: \"Speak English Confidently in 15 Mins/Day\"",
+          "CTA: \"Download\"",
+          "Video storyboard 0-3s: \"0-3s: Close-up split screen showing a nervous candidate pausing during a video job interview with overlay text: 'Know the answer, but stuck on English?'\""
+        ]
+      },
+      "rubric": {
+        "hook_clarity": {
+          "criterion_key": "hook_clarity",
+          "criterion_name": "A. Hook clarity and attention potential",
+          "score": 19.0,
+          "max_score": 20.0,
+          "rationale": "Evaluated hook specificity, pattern-interrupt phrasing, and opening visual cue.",
+          "evidence": [
+            "Interview mein English bolte waqt atak jaate ho?"
+          ]
+        },
+        "value_proposition": {
+          "criterion_key": "value_proposition",
+          "criterion_name": "B. Value proposition clarity",
+          "score": 13.5,
+          "max_score": 15.0,
+          "rationale": "Evaluated clarity of product mechanism (AI speaking partner) and tangible outcome.",
+          "evidence": [
+            "Speak English Confidently in 15 Mins/Day"
+          ]
+        },
+        "audience_relevance": {
+          "criterion_key": "audience_relevance",
+          "criterion_name": "C. Audience relevance",
+          "score": 13.5,
+          "max_score": 15.0,
+          "rationale": "Evaluated specificity of Indian learner persona and real-life speaking scenario.",
+          "evidence": [
+            "Job seekers preparing for English interviews in India"
+          ]
+        },
+        "persuasive_structure": {
+          "criterion_key": "persuasive_structure",
+          "criterion_name": "D. Persuasive structure",
+          "score": 13.5,
+          "max_score": 15.0,
+          "rationale": "Evaluated problem -> mechanism -> proof/offer progression.",
+          "evidence": [
+            "Offer: 7-day free trial",
+            "Angle: Interview Readiness & Career Confidence"
+          ]
+        },
+        "cta_clarity": {
+          "criterion_key": "cta_clarity",
+          "criterion_name": "E. CTA clarity",
+          "score": 9.0,
+          "max_score": 10.0,
+          "rationale": "Evaluated presence of explicit button CTA and friction-reducing next step.",
+          "evidence": [
+            "Button CTA: Download"
+          ]
+        },
+        "trust_and_proof": {
+          "criterion_key": "trust_and_proof",
+          "criterion_name": "F. Trust and proof",
+          "score": 8.5,
+          "max_score": 10.0,
+          "rationale": "Evaluated demonstrable UI proof, learner transformation story, or social proof.",
+          "evidence": [
+            "Proof type observed: Product Demonstration"
+          ]
+        },
+        "creative_originality": {
+          "criterion_key": "creative_originality",
+          "criterion_name": "G. Creative originality",
+          "score": 8.5,
+          "max_score": 10.0,
+          "rationale": "Evaluated format differentiation and contrast vs generic English-learning ads.",
+          "evidence": [
+            "Format: Demo Video"
+          ]
+        },
+        "message_simplicity": {
+          "criterion_key": "message_simplicity",
+          "criterion_name": "H. Message simplicity",
+          "score": 4.5,
+          "max_score": 5.0,
+          "rationale": "Evaluated scannability, word count balance, and single core takeaway.",
+          "evidence": [
+            "Primary text word count: 44"
+          ]
+        }
+      },
+      "total_creative_score": 90.0,
+      "rank": 1,
+      "delivery_signal": {
+        "has_impression_data": false,
+        "has_spend_data": false,
+        "impressions_range": null,
+        "spend_range": null,
+        "active_days": 57,
+        "longevity_tier": "long_running_45d_plus",
+        "note": "Observed delivery/longevity signals reflect ad run duration or reported ranges only; they do NOT measure conversion rate, ROAS, or CTR."
+      },
+      "analysis_source": "demo_deterministic",
+      "analysis_status": "completed",
+      "error_message": null
+    },
+    {
+      "ad": {
+        "ad_id": "DEMO_MYSIVI_004",
+        "page_name": "MySivi (Synthetic Demo)",
+        "page_id": "DEMO_PAGE_1001",
+        "ad_library_url": "https://www.facebook.com/ads/library/?id=DEMO_MYSIVI_004",
+        "creative_url": "https://example.invalid/demo-creatives/mysivi-004-testimonial",
+        "format": "video",
+        "primary_text": "[SYNTHETIC DEMO] 'Main Jaipur se hoon aur pehle client calls pe bolne se darti thi.' Dekhiye kaise Riya ne MySivi ke daily AI roleplay sessions se apni hesitation door ki aur apna dream remote job clear kiya. Aap bhi apna pehla free speaking session aaj try karein.",
+        "headline": "How Riya Cracked Her First Client Call",
+        "description": "Real learner transformation story with MySivi AI Coach.",
+        "cta": "Install Now",
+        "start_date": "2026-09-20",
+        "end_date": null,
+        "is_active": true,
+        "platforms": [
+          "instagram",
+          "reels"
+        ],
+        "impressions_range": null,
+        "spend_range": null,
+        "media_type": "video",
+        "video_url": null,
+        "image_url": null,
+        "collected_at": "2026-12-11T10:38:09.709504+00:00"
+      },
+      "is_synthetic": true,
+      "source_label": "demo_synthetic",
+      "missing_fields": [],
+      "observed_facts": {
+        "primary_text_present": true,
+        "headline_present": true,
+        "cta_present": true,
+        "media_class": "video",
+        "ocr_extracted": false,
+        "video_coverage": "partial_frames_or_transcript",
+        "missing_fields": [],
+        "limitations": [
+          "Analyzed synthetic demo storyboard/transcript fixture; no raw MP4 stream watched."
+        ]
+      },
+      "analysis": {
+        "ad_id": "DEMO_MYSIVI_004",
+        "hook": "'Main Jaipur se hoon aur pehle client calls pe bolne se darti thi.' Dekhiye kaise Riya ne MySivi ke daily AI roleplay sessions se apni hesitation door ki aur apna dream remote job clear kiya.",
+        "body": "Aap bhi apna pehla free speaking session aaj try karein.",
+        "cta": "Install Now",
+        "hook_type": "Story / Testimonial Hook",
+        "marketing_angle": "Workplace Fluency & Professional Growth",
+        "target_audience": "Working professionals handling office meetings and client calls",
+        "pain_point": "Hesitation and staying silent in workplace English conversations",
+        "value_proposition": "How Riya Cracked Her First Client Call",
+        "emotional_trigger": "Fear of hesitation / Aspiration for confidence",
+        "funnel_stage": "Conversion",
+        "proof_type": "User Transformation Story",
+        "offer": "Free first speaking session / assessment",
+        "language": "Hinglish",
+        "creative_format": "Testimonial Video",
+        "creative_strengths": [
+          "Specific relatable opening hook targeting spoken hesitation.",
+          "Incorporates user transformation story to reinforce credibility.",
+          "Explicit 'Install Now' CTA matches funnel intent."
+        ],
+        "creative_weaknesses": [
+          "Observable creative gap: relies on qualitative demo/story without quantitative learner counts or third-party social proof.",
+          "Observability limitation (not a creative flaw): Analyzed synthetic demo storyboard/transcript fixture; no raw MP4 stream watched. Campaign metrics (CTR, CPA, conversions) are also unavailable in Meta Ad Library."
+        ],
+        "potential_improvements": [
+          "Test adding a verified user rating or concrete learner milestone badge alongside the primary demo."
+        ],
+        "video_insights": {
+          "analysis_coverage": "partial_frames_or_transcript",
+          "opening_3s_hook": "0-3s: Direct-to-camera UGC speaker saying in Hinglish: 'Pehle main English client call uthane se pehle 10 baar sochti thi.'",
+          "visual_hook": "Authentic selfie-style UGC framing with yellow highlight caption '10 baar sochti thi'.",
+          "scene_changes_and_storytelling": "0-5s Relatable struggle -> 5-16s Shows practicing mock sales calls on MySivi -> 16-24s Celebrates clearing interview -> 24-30s Free first session CTA.",
+          "product_demonstration": "Brief over-the-shoulder clip of MySivi conversation streak and feedback summary.",
+          "spoken_cta": "Niche link pe click karke apna free speaking session try karo.",
+          "on_screen_cta": "Install MySivi - Free First Session",
+          "pacing_and_structure": "Authentic UGC testimonial arc (struggle -> discovery -> transformation -> CTA).",
+          "subtitles_and_text_overlays": "Full Hindi/Hinglish subtitles with city tag 'Jaipur Learner Story'.",
+          "closing_frame_and_conversion": "Learner smiling + MySivi logo + 'Try 1st AI Session Free'.",
+          "frames_extracted": 0,
+          "transcript_available": true,
+          "limitations": "Analyzed synthetic demo storyboard/transcript fixture; no raw MP4 stream watched."
+        },
+        "confidence": 0.85,
+        "evidence": [
+          "Hook copy: \"'Main Jaipur se hoon aur pehle client calls pe bolne se darti thi.' Dekhiye kaise Riya ne MySivi ke daily AI roleplay sessions se apni hesitation door ki aur apna dream remote job clear kiya.\"",
+          "Headline: \"How Riya Cracked Her First Client Call\"",
+          "CTA: \"Install Now\"",
+          "Video storyboard 0-3s: \"0-3s: Direct-to-camera UGC speaker saying in Hinglish: 'Pehle main English client call uthane se pehle 10 baar sochti thi.'\""
+        ]
+      },
+      "rubric": {
+        "hook_clarity": {
+          "criterion_key": "hook_clarity",
+          "criterion_name": "A. Hook clarity and attention potential",
+          "score": 19.0,
+          "max_score": 20.0,
+          "rationale": "Evaluated hook specificity, pattern-interrupt phrasing, and opening visual cue.",
+          "evidence": [
+            "'Main Jaipur se hoon aur pehle client calls pe bolne se darti thi.' Dekhiye kaise Riya ne MySivi ke daily AI roleplay sessions se apni hesitation door ki aur apna dream remote job clear kiya."
+          ]
+        },
+        "value_proposition": {
+          "criterion_key": "value_proposition",
+          "criterion_name": "B. Value proposition clarity",
+          "score": 10.5,
+          "max_score": 15.0,
+          "rationale": "Evaluated clarity of product mechanism (AI speaking partner) and tangible outcome.",
+          "evidence": [
+            "How Riya Cracked Her First Client Call"
+          ]
+        },
+        "audience_relevance": {
+          "criterion_key": "audience_relevance",
+          "criterion_name": "C. Audience relevance",
+          "score": 13.5,
+          "max_score": 15.0,
+          "rationale": "Evaluated specificity of Indian learner persona and real-life speaking scenario.",
+          "evidence": [
+            "Working professionals handling office meetings and client calls"
+          ]
+        },
+        "persuasive_structure": {
+          "criterion_key": "persuasive_structure",
+          "criterion_name": "D. Persuasive structure",
+          "score": 13.5,
+          "max_score": 15.0,
+          "rationale": "Evaluated problem -> mechanism -> proof/offer progression.",
+          "evidence": [
+            "Offer: Free first speaking session / assessment",
+            "Angle: Workplace Fluency & Professional Growth"
+          ]
+        },
+        "cta_clarity": {
+          "criterion_key": "cta_clarity",
+          "criterion_name": "E. CTA clarity",
+          "score": 9.0,
+          "max_score": 10.0,
+          "rationale": "Evaluated presence of explicit button CTA and friction-reducing next step.",
+          "evidence": [
+            "Button CTA: Install Now"
+          ]
+        },
+        "trust_and_proof": {
+          "criterion_key": "trust_and_proof",
+          "criterion_name": "F. Trust and proof",
+          "score": 8.5,
+          "max_score": 10.0,
+          "rationale": "Evaluated demonstrable UI proof, learner transformation story, or social proof.",
+          "evidence": [
+            "Proof type observed: User Transformation Story"
+          ]
+        },
+        "creative_originality": {
+          "criterion_key": "creative_originality",
+          "criterion_name": "G. Creative originality",
+          "score": 8.5,
+          "max_score": 10.0,
+          "rationale": "Evaluated format differentiation and contrast vs generic English-learning ads.",
+          "evidence": [
+            "Format: Testimonial Video"
+          ]
+        },
+        "message_simplicity": {
+          "criterion_key": "message_simplicity",
+          "criterion_name": "H. Message simplicity",
+          "score": 4.5,
+          "max_score": 5.0,
+          "rationale": "Evaluated scannability, word count balance, and single core takeaway.",
+          "evidence": [
+            "Primary text word count: 47"
+          ]
+        }
+      },
+      "total_creative_score": 87.0,
+      "rank": 2,
+      "delivery_signal": {
+        "has_impression_data": false,
+        "has_spend_data": false,
+        "impressions_range": null,
+        "spend_range": null,
+        "active_days": 82,
+        "longevity_tier": "long_running_45d_plus",
+        "note": "Observed delivery/longevity signals reflect ad run duration or reported ranges only; they do NOT measure conversion rate, ROAS, or CTR."
+      },
+      "analysis_source": "demo_deterministic",
+      "analysis_status": "completed",
+      "error_message": null
+    },
+    {
+      "ad": {
+        "ad_id": "DEMO_MYSIVI_002",
+        "page_name": "MySivi (Synthetic Demo)",
+        "page_id": "DEMO_PAGE_1001",
+        "ad_library_url": "https://www.facebook.com/ads/library/?id=DEMO_MYSIVI_002",
+        "creative_url": "https://example.invalid/demo-creatives/mysivi-002-image",
+        "format": "image",
+        "primary_text": "[SYNTHETIC DEMO] Great ideas shouldn't stay silent in team meetings. Practice daily workplace conversations, client pitches, and fluent pronunciation with MySivi's personalized AI coach. Rated 4.7 stars by learners across India. Get your personalized fluency score in 3 minutes.",
+        "headline": "Stop Holding Back in Office Meetings",
+        "description": "Free 3-minute English fluency assessment inside MySivi.",
+        "cta": "Learn More",
+        "start_date": "2026-11-02",
+        "end_date": null,
+        "is_active": true,
+        "platforms": [
+          "facebook",
+          "instagram"
+        ],
+        "impressions_range": null,
+        "spend_range": null,
+        "media_type": "image",
+        "video_url": null,
+        "image_url": null,
+        "collected_at": "2026-12-11T10:38:09.709504+00:00"
+      },
+      "is_synthetic": true,
+      "source_label": "demo_synthetic",
+      "missing_fields": [],
+      "observed_facts": {
+        "primary_text_present": true,
+        "headline_present": true,
+        "cta_present": true,
+        "media_class": "image",
+        "ocr_extracted": true,
+        "video_coverage": "not_applicable",
+        "missing_fields": [],
+        "limitations": [
+          "No direct image_url provided in scraped record."
+        ]
+      },
+      "analysis": {
+        "ad_id": "DEMO_MYSIVI_002",
+        "hook": "Great ideas shouldn't stay silent in team meetings.",
+        "body": "Practice daily workplace conversations, client pitches, and fluent pronunciation with MySivi's personalized AI coach. Rated 4.7 stars by learners across India. Get your personalized fluency score in 3 minutes.",
+        "cta": "Learn More",
+        "hook_type": "Benefit / Statement Hook",
+        "marketing_angle": "Workplace Fluency & Professional Growth",
+        "target_audience": "Working professionals handling office meetings and client calls",
+        "pain_point": "Hesitation and staying silent in workplace English conversations",
+        "value_proposition": "Stop Holding Back in Office Meetings",
+        "emotional_trigger": "Confidence & Career Aspiration",
+        "funnel_stage": "Consideration",
+        "proof_type": "User Rating Claim",
+        "offer": "Free first speaking session / assessment",
+        "language": "English",
+        "creative_format": "Static Image",
+        "creative_strengths": [
+          "Incorporates user rating claim to reinforce credibility.",
+          "Explicit 'Learn More' CTA matches funnel intent."
+        ],
+        "creative_weaknesses": [
+          "Opening hook is generic or lacks an immediate pattern interrupt.",
+          "Observability limitation (not a creative flaw): No direct image_url provided in scraped record. Campaign metrics (CTR, CPA, conversions) are also unavailable in Meta Ad Library."
+        ],
+        "potential_improvements": [
+          "Open the first line or 3 seconds with a sharp, relatable speaking scenario."
+        ],
+        "video_insights": {
+          "analysis_coverage": "not_applicable",
+          "opening_3s_hook": "Not identifiable",
+          "visual_hook": "Not identifiable",
+          "scene_changes_and_storytelling": "Not identifiable",
+          "product_demonstration": "Not identifiable",
+          "spoken_cta": "Not identifiable",
+          "on_screen_cta": "Not identifiable",
+          "pacing_and_structure": "Not identifiable",
+          "subtitles_and_text_overlays": "Not identifiable",
+          "closing_frame_and_conversion": "Not identifiable",
+          "frames_extracted": 0,
+          "transcript_available": false,
+          "limitations": ""
+        },
+        "confidence": 0.85,
+        "evidence": [
+          "Hook copy: \"Great ideas shouldn't stay silent in team meetings.\"",
+          "Headline: \"Stop Holding Back in Office Meetings\"",
+          "CTA: \"Learn More\"",
+          "Image overlay text: \"STOP HESITATING IN MEETINGS | Test Your Fluency Score in 3 Mins | Personalized AI English Coach\""
+        ]
+      },
+      "rubric": {
+        "hook_clarity": {
+          "criterion_key": "hook_clarity",
+          "criterion_name": "A. Hook clarity and attention potential",
+          "score": 14.5,
+          "max_score": 20.0,
+          "rationale": "Evaluated hook specificity, pattern-interrupt phrasing, and opening visual cue.",
+          "evidence": [
+            "Great ideas shouldn't stay silent in team meetings."
+          ]
+        },
+        "value_proposition": {
+          "criterion_key": "value_proposition",
+          "criterion_name": "B. Value proposition clarity",
+          "score": 13.5,
+          "max_score": 15.0,
+          "rationale": "Evaluated clarity of product mechanism (AI speaking partner) and tangible outcome.",
+          "evidence": [
+            "Stop Holding Back in Office Meetings"
+          ]
+        },
+        "audience_relevance": {
+          "criterion_key": "audience_relevance",
+          "criterion_name": "C. Audience relevance",
+          "score": 13.5,
+          "max_score": 15.0,
+          "rationale": "Evaluated specificity of Indian learner persona and real-life speaking scenario.",
+          "evidence": [
+            "Working professionals handling office meetings and client calls"
+          ]
+        },
+        "persuasive_structure": {
+          "criterion_key": "persuasive_structure",
+          "criterion_name": "D. Persuasive structure",
+          "score": 13.5,
+          "max_score": 15.0,
+          "rationale": "Evaluated problem -> mechanism -> proof/offer progression.",
+          "evidence": [
+            "Offer: Free first speaking session / assessment",
+            "Angle: Workplace Fluency & Professional Growth"
+          ]
+        },
+        "cta_clarity": {
+          "criterion_key": "cta_clarity",
+          "criterion_name": "E. CTA clarity",
+          "score": 9.0,
+          "max_score": 10.0,
+          "rationale": "Evaluated presence of explicit button CTA and friction-reducing next step.",
+          "evidence": [
+            "Button CTA: Learn More"
+          ]
+        },
+        "trust_and_proof": {
+          "criterion_key": "trust_and_proof",
+          "criterion_name": "F. Trust and proof",
+          "score": 7.0,
+          "max_score": 10.0,
+          "rationale": "Evaluated demonstrable UI proof, learner transformation story, or social proof.",
+          "evidence": [
+            "Proof type observed: User Rating Claim"
+          ]
+        },
+        "creative_originality": {
+          "criterion_key": "creative_originality",
+          "criterion_name": "G. Creative originality",
+          "score": 6.5,
+          "max_score": 10.0,
+          "rationale": "Evaluated format differentiation and contrast vs generic English-learning ads.",
+          "evidence": [
+            "Format: Static Image"
+          ]
+        },
+        "message_simplicity": {
+          "criterion_key": "message_simplicity",
+          "criterion_name": "H. Message simplicity",
+          "score": 4.5,
+          "max_score": 5.0,
+          "rationale": "Evaluated scannability, word count balance, and single core takeaway.",
+          "evidence": [
+            "Primary text word count: 39"
+          ]
+        }
+      },
+      "total_creative_score": 82.0,
+      "rank": 3,
+      "delivery_signal": {
+        "has_impression_data": false,
+        "has_spend_data": false,
+        "impressions_range": null,
+        "spend_range": null,
+        "active_days": 39,
+        "longevity_tier": "moderate_14_45d",
+        "note": "Observed delivery/longevity signals reflect ad run duration or reported ranges only; they do NOT measure conversion rate, ROAS, or CTR."
+      },
+      "analysis_source": "demo_deterministic",
+      "analysis_status": "completed",
+      "error_message": null
+    },
+    {
+      "ad": {
+        "ad_id": "DEMO_MYSIVI_003",
+        "page_name": "MySivi (Synthetic Demo)",
+        "page_id": "DEMO_PAGE_1001",
+        "ad_library_url": "https://www.facebook.com/ads/library/?id=DEMO_MYSIVI_003",
+        "creative_url": "https://example.invalid/demo-creatives/mysivi-003-carousel",
+        "format": "carousel",
+        "primary_text": "[SYNTHETIC DEMO] Grammar aati hai par bolne mein confidence nahi aata? Swipe to see how MySivi turns passive knowledge into fluent spoken English in 4 simple steps: 1) Choose your goal 2) Talk to AI anytime 3) Fix pronunciation & filler words 4) Track weekly fluency growth.",
+        "headline": "From Silent Learner to Fluent Speaker",
+        "description": "Step-by-step AI speaking practice. First session free.",
+        "cta": "Sign Up",
+        "start_date": "2026-11-18",
+        "end_date": null,
+        "is_active": true,
+        "platforms": [
+          "facebook",
+          "instagram"
+        ],
+        "impressions_range": null,
+        "spend_range": null,
+        "media_type": "carousel",
+        "video_url": null,
+        "image_url": null,
+        "collected_at": "2026-12-11T10:38:09.709504+00:00"
+      },
+      "is_synthetic": true,
+      "source_label": "demo_synthetic",
+      "missing_fields": [],
+      "observed_facts": {
+        "primary_text_present": true,
+        "headline_present": true,
+        "cta_present": true,
+        "media_class": "carousel",
+        "ocr_extracted": false,
+        "video_coverage": "not_applicable",
+        "missing_fields": [],
+        "limitations": []
+      },
+      "analysis": {
+        "ad_id": "DEMO_MYSIVI_003",
+        "hook": "Grammar aati hai par bolne mein confidence nahi aata?",
+        "body": "Swipe to see how MySivi turns passive knowledge into fluent spoken English in 4 simple steps: 1) Choose your goal 2) Talk to AI anytime 3) Fix pronunciation & filler words 4) Track weekly fluency growth.",
+        "cta": "Sign Up",
+        "hook_type": "Question / Pain-Point Hook",
+        "marketing_angle": "Structured Step-by-Step Fluency",
+        "target_audience": "Indian learners with basic grammar seeking spoken confidence",
+        "pain_point": "Knowing grammar theoretically without spoken fluency",
+        "value_proposition": "From Silent Learner to Fluent Speaker",
+        "emotional_trigger": "Confidence & Career Aspiration",
+        "funnel_stage": "Conversion",
+        "proof_type": "None",
+        "offer": "Free first speaking session / assessment",
+        "language": "Hinglish",
+        "creative_format": "Carousel",
+        "creative_strengths": [
+          "Specific relatable opening hook targeting spoken hesitation.",
+          "Explicit 'Sign Up' CTA matches funnel intent."
+        ],
+        "creative_weaknesses": [
+          "No social proof, learner outcome metric, or live product demo included."
+        ],
+        "potential_improvements": [
+          "Add a 5-second AI feedback screen recording or verified learner outcome."
+        ],
+        "video_insights": {
+          "analysis_coverage": "not_applicable",
+          "opening_3s_hook": "Not identifiable",
+          "visual_hook": "Not identifiable",
+          "scene_changes_and_storytelling": "Not identifiable",
+          "product_demonstration": "Not identifiable",
+          "spoken_cta": "Not identifiable",
+          "on_screen_cta": "Not identifiable",
+          "pacing_and_structure": "Not identifiable",
+          "subtitles_and_text_overlays": "Not identifiable",
+          "closing_frame_and_conversion": "Not identifiable",
+          "frames_extracted": 0,
+          "transcript_available": false,
+          "limitations": ""
+        },
+        "confidence": 0.75,
+        "evidence": [
+          "Hook copy: \"Grammar aati hai par bolne mein confidence nahi aata?\"",
+          "Headline: \"From Silent Learner to Fluent Speaker\"",
+          "CTA: \"Sign Up\""
+        ]
+      },
+      "rubric": {
+        "hook_clarity": {
+          "criterion_key": "hook_clarity",
+          "criterion_name": "A. Hook clarity and attention potential",
+          "score": 19.0,
+          "max_score": 20.0,
+          "rationale": "Evaluated hook specificity, pattern-interrupt phrasing, and opening visual cue.",
+          "evidence": [
+            "Grammar aati hai par bolne mein confidence nahi aata?"
+          ]
+        },
+        "value_proposition": {
+          "criterion_key": "value_proposition",
+          "criterion_name": "B. Value proposition clarity",
+          "score": 13.5,
+          "max_score": 15.0,
+          "rationale": "Evaluated clarity of product mechanism (AI speaking partner) and tangible outcome.",
+          "evidence": [
+            "From Silent Learner to Fluent Speaker"
+          ]
+        },
+        "audience_relevance": {
+          "criterion_key": "audience_relevance",
+          "criterion_name": "C. Audience relevance",
+          "score": 10.5,
+          "max_score": 15.0,
+          "rationale": "Evaluated specificity of Indian learner persona and real-life speaking scenario.",
+          "evidence": [
+            "Indian learners with basic grammar seeking spoken confidence"
+          ]
+        },
+        "persuasive_structure": {
+          "criterion_key": "persuasive_structure",
+          "criterion_name": "D. Persuasive structure",
+          "score": 13.5,
+          "max_score": 15.0,
+          "rationale": "Evaluated problem -> mechanism -> proof/offer progression.",
+          "evidence": [
+            "Offer: Free first speaking session / assessment",
+            "Angle: Structured Step-by-Step Fluency"
+          ]
+        },
+        "cta_clarity": {
+          "criterion_key": "cta_clarity",
+          "criterion_name": "E. CTA clarity",
+          "score": 9.0,
+          "max_score": 10.0,
+          "rationale": "Evaluated presence of explicit button CTA and friction-reducing next step.",
+          "evidence": [
+            "Button CTA: Sign Up"
+          ]
+        },
+        "trust_and_proof": {
+          "criterion_key": "trust_and_proof",
+          "criterion_name": "F. Trust and proof",
+          "score": 2.0,
+          "max_score": 10.0,
+          "rationale": "Evaluated demonstrable UI proof, learner transformation story, or social proof.",
+          "evidence": [
+            "Proof type observed: None"
+          ]
+        },
+        "creative_originality": {
+          "criterion_key": "creative_originality",
+          "criterion_name": "G. Creative originality",
+          "score": 8.5,
+          "max_score": 10.0,
+          "rationale": "Evaluated format differentiation and contrast vs generic English-learning ads.",
+          "evidence": [
+            "Format: Carousel"
+          ]
+        },
+        "message_simplicity": {
+          "criterion_key": "message_simplicity",
+          "criterion_name": "H. Message simplicity",
+          "score": 4.5,
+          "max_score": 5.0,
+          "rationale": "Evaluated scannability, word count balance, and single core takeaway.",
+          "evidence": [
+            "Primary text word count: 47"
+          ]
+        }
+      },
+      "total_creative_score": 80.5,
+      "rank": 4,
+      "delivery_signal": {
+        "has_impression_data": false,
+        "has_spend_data": false,
+        "impressions_range": null,
+        "spend_range": null,
+        "active_days": 23,
+        "longevity_tier": "moderate_14_45d",
+        "note": "Observed delivery/longevity signals reflect ad run duration or reported ranges only; they do NOT measure conversion rate, ROAS, or CTR."
+      },
+      "analysis_source": "demo_deterministic",
+      "analysis_status": "completed",
+      "error_message": null
+    },
+    {
+      "ad": {
+        "ad_id": "DEMO_MYSIVI_005",
+        "page_name": "MySivi (Synthetic Demo)",
+        "page_id": "DEMO_PAGE_1001",
+        "ad_library_url": "https://www.facebook.com/ads/library/?id=DEMO_MYSIVI_005",
+        "creative_url": "https://example.invalid/demo-creatives/mysivi-005-comparison",
+        "format": "image",
+        "primary_text": "[SYNTHETIC DEMO] Still memorizing 500 vocabulary flashcards that you forget during real conversations? Traditional apps test tapping. MySivi trains actual speaking. Speak out loud 24/7, get instant gentle corrections, and build real-world fluency without expensive 1-on-1 tutors.",
+        "headline": "Don't Just Tap Quizzes. Actually Speak.",
+        "description": "Compare MySivi AI Speaking Practice vs passive vocabulary apps.",
+        "cta": "Get Offer",
+        "start_date": "2026-11-28",
+        "end_date": null,
+        "is_active": true,
+        "platforms": [
+          "facebook",
+          "audience_network"
+        ],
+        "impressions_range": null,
+        "spend_range": null,
+        "media_type": "image",
+        "video_url": null,
+        "image_url": null,
+        "collected_at": "2026-12-11T10:38:09.709504+00:00"
+      },
+      "is_synthetic": true,
+      "source_label": "demo_synthetic",
+      "missing_fields": [],
+      "observed_facts": {
+        "primary_text_present": true,
+        "headline_present": true,
+        "cta_present": true,
+        "media_class": "image",
+        "ocr_extracted": true,
+        "video_coverage": "not_applicable",
+        "missing_fields": [],
+        "limitations": [
+          "No direct image_url provided in scraped record."
+        ]
+      },
+      "analysis": {
+        "ad_id": "DEMO_MYSIVI_005",
+        "hook": "Still memorizing 500 vocabulary flashcards that you forget during real conversations?",
+        "body": "Traditional apps test tapping. MySivi trains actual speaking. Speak out loud 24/7, get instant gentle corrections, and build real-world fluency without expensive 1-on-1 tutors.",
+        "cta": "Get Offer",
+        "hook_type": "Question / Pain-Point Hook",
+        "marketing_angle": "Active AI Speaking vs Passive Learning",
+        "target_audience": "App learners frustrated with passive vocabulary/grammar drills",
+        "pain_point": "Knowing rules/words but failing to speak fluently in real conversations",
+        "value_proposition": "Don't Just Tap Quizzes. Actually Speak.",
+        "emotional_trigger": "Curiosity / Self-improvement",
+        "funnel_stage": "Conversion",
+        "proof_type": "None",
+        "offer": "50% off launch pass",
+        "language": "English",
+        "creative_format": "Static Image",
+        "creative_strengths": [
+          "Specific relatable opening hook targeting spoken hesitation.",
+          "Explicit 'Get Offer' CTA matches funnel intent."
+        ],
+        "creative_weaknesses": [
+          "No social proof, learner outcome metric, or live product demo included.",
+          "Observability limitation (not a creative flaw): No direct image_url provided in scraped record. Campaign metrics (CTR, CPA, conversions) are also unavailable in Meta Ad Library."
+        ],
+        "potential_improvements": [
+          "Add a 5-second AI feedback screen recording or verified learner outcome."
+        ],
+        "video_insights": {
+          "analysis_coverage": "not_applicable",
+          "opening_3s_hook": "Not identifiable",
+          "visual_hook": "Not identifiable",
+          "scene_changes_and_storytelling": "Not identifiable",
+          "product_demonstration": "Not identifiable",
+          "spoken_cta": "Not identifiable",
+          "on_screen_cta": "Not identifiable",
+          "pacing_and_structure": "Not identifiable",
+          "subtitles_and_text_overlays": "Not identifiable",
+          "closing_frame_and_conversion": "Not identifiable",
+          "frames_extracted": 0,
+          "transcript_available": false,
+          "limitations": ""
+        },
+        "confidence": 0.85,
+        "evidence": [
+          "Hook copy: \"Still memorizing 500 vocabulary flashcards that you forget during real conversations?\"",
+          "Headline: \"Don't Just Tap Quizzes. Actually Speak.\"",
+          "CTA: \"Get Offer\"",
+          "Image overlay text: \"Tapping Multiple Choice vs Speaking Out Loud 24/7 | Unlock 50% Off Launch Pass\""
+        ]
+      },
+      "rubric": {
+        "hook_clarity": {
+          "criterion_key": "hook_clarity",
+          "criterion_name": "A. Hook clarity and attention potential",
+          "score": 17.5,
+          "max_score": 20.0,
+          "rationale": "Evaluated hook specificity, pattern-interrupt phrasing, and opening visual cue.",
+          "evidence": [
+            "Still memorizing 500 vocabulary flashcards that you forget during real conversations?"
+          ]
+        },
+        "value_proposition": {
+          "criterion_key": "value_proposition",
+          "criterion_name": "B. Value proposition clarity",
+          "score": 13.5,
+          "max_score": 15.0,
+          "rationale": "Evaluated clarity of product mechanism (AI speaking partner) and tangible outcome.",
+          "evidence": [
+            "Don't Just Tap Quizzes. Actually Speak."
+          ]
+        },
+        "audience_relevance": {
+          "criterion_key": "audience_relevance",
+          "criterion_name": "C. Audience relevance",
+          "score": 4.5,
+          "max_score": 15.0,
+          "rationale": "Evaluated specificity of Indian learner persona and real-life speaking scenario.",
+          "evidence": [
+            "App learners frustrated with passive vocabulary/grammar drills"
+          ]
+        },
+        "persuasive_structure": {
+          "criterion_key": "persuasive_structure",
+          "criterion_name": "D. Persuasive structure",
+          "score": 13.5,
+          "max_score": 15.0,
+          "rationale": "Evaluated problem -> mechanism -> proof/offer progression.",
+          "evidence": [
+            "Offer: 50% off launch pass",
+            "Angle: Active AI Speaking vs Passive Learning"
+          ]
+        },
+        "cta_clarity": {
+          "criterion_key": "cta_clarity",
+          "criterion_name": "E. CTA clarity",
+          "score": 9.0,
+          "max_score": 10.0,
+          "rationale": "Evaluated presence of explicit button CTA and friction-reducing next step.",
+          "evidence": [
+            "Button CTA: Get Offer"
+          ]
+        },
+        "trust_and_proof": {
+          "criterion_key": "trust_and_proof",
+          "criterion_name": "F. Trust and proof",
+          "score": 2.0,
+          "max_score": 10.0,
+          "rationale": "Evaluated demonstrable UI proof, learner transformation story, or social proof.",
+          "evidence": [
+            "Proof type observed: None"
+          ]
+        },
+        "creative_originality": {
+          "criterion_key": "creative_originality",
+          "criterion_name": "G. Creative originality",
+          "score": 8.5,
+          "max_score": 10.0,
+          "rationale": "Evaluated format differentiation and contrast vs generic English-learning ads.",
+          "evidence": [
+            "Format: Static Image"
+          ]
+        },
+        "message_simplicity": {
+          "criterion_key": "message_simplicity",
+          "criterion_name": "H. Message simplicity",
+          "score": 4.5,
+          "max_score": 5.0,
+          "rationale": "Evaluated scannability, word count balance, and single core takeaway.",
+          "evidence": [
+            "Primary text word count: 37"
+          ]
+        }
+      },
+      "total_creative_score": 73.0,
+      "rank": 5,
+      "delivery_signal": {
+        "has_impression_data": false,
+        "has_spend_data": false,
+        "impressions_range": null,
+        "spend_range": null,
+        "active_days": 13,
+        "longevity_tier": "new_under_14d",
+        "note": "Observed delivery/longevity signals reflect ad run duration or reported ranges only; they do NOT measure conversion rate, ROAS, or CTR."
+      },
+      "analysis_source": "demo_deterministic",
+      "analysis_status": "completed",
+      "error_message": null
+    },
+    {
+      "ad": {
+        "ad_id": "DEMO_MYSIVI_006",
+        "page_name": "MySivi (Synthetic Demo)",
+        "page_id": "DEMO_PAGE_1001",
+        "ad_library_url": "https://www.facebook.com/ads/library/?id=DEMO_MYSIVI_006",
+        "creative_url": "https://example.invalid/demo-creatives/mysivi-006-awareness",
+        "format": "video",
+        "primary_text": "[SYNTHETIC DEMO] Ever translated a sentence in your head three times before staying quiet? Fluency isn't about perfect textbook English—it's about thinking and speaking smoothly without fear. Discover how daily AI conversations build natural speech rhythm.",
+        "headline": "Why Smart People Still Hesitate in English",
+        "description": "Explore MySivi's judgment-free speaking practice.",
+        "cta": "Watch More",
+        "start_date": "2026-12-01",
+        "end_date": null,
+        "is_active": true,
+        "platforms": [
+          "facebook",
+          "instagram"
+        ],
+        "impressions_range": null,
+        "spend_range": null,
+        "media_type": "video",
+        "video_url": null,
+        "image_url": null,
+        "collected_at": "2026-12-11T10:38:09.709504+00:00"
+      },
+      "is_synthetic": true,
+      "source_label": "demo_synthetic",
+      "missing_fields": [],
+      "observed_facts": {
+        "primary_text_present": true,
+        "headline_present": true,
+        "cta_present": true,
+        "media_class": "video",
+        "ocr_extracted": false,
+        "video_coverage": "text_and_metadata_only",
+        "missing_fields": [],
+        "limitations": [
+          "Video file inaccessible or video download disabled; analyzed ad copy and metadata only (did NOT watch video)."
+        ]
+      },
+      "analysis": {
+        "ad_id": "DEMO_MYSIVI_006",
+        "hook": "Ever translated a sentence in your head three times before staying quiet?",
+        "body": "Fluency isn't about perfect textbook English—it's about thinking and speaking smoothly without fear. Discover how daily AI conversations build natural speech rhythm.",
+        "cta": "Watch More",
+        "hook_type": "Question / Pain-Point Hook",
+        "marketing_angle": "Generic Practice Reminder",
+        "target_audience": "General English learners in India",
+        "pain_point": "Low spoken English confidence",
+        "value_proposition": "Why Smart People Still Hesitate in English",
+        "emotional_trigger": "Fear of hesitation / Aspiration for confidence",
+        "funnel_stage": "Awareness",
+        "proof_type": "None",
+        "offer": "No explicit offer stated",
+        "language": "English",
+        "creative_format": "Video",
+        "creative_strengths": [
+          "Specific relatable opening hook targeting spoken hesitation.",
+          "Explicit 'Watch More' CTA matches funnel intent."
+        ],
+        "creative_weaknesses": [
+          "No social proof, learner outcome metric, or live product demo included.",
+          "Observable creative gap: no explicit low-friction trial, assessment, or introductory offer stated in copy.",
+          "Observability limitation (not a creative flaw): Video file inaccessible or video download disabled; analyzed ad copy and metadata only (did NOT watch video). Campaign metrics (CTR, CPA, conversions) are also unavailable in Meta Ad Library."
+        ],
+        "potential_improvements": [
+          "Add a 5-second AI feedback screen recording or verified learner outcome.",
+          "Test pairing the hook with a concrete micro-offer (e.g., free 3-minute fluency check or first AI session free)."
+        ],
+        "video_insights": {
+          "analysis_coverage": "text_and_metadata_only",
+          "opening_3s_hook": "Not identifiable",
+          "visual_hook": "Not identifiable",
+          "scene_changes_and_storytelling": "Not identifiable",
+          "product_demonstration": "Not identifiable",
+          "spoken_cta": "Not identifiable",
+          "on_screen_cta": "Not identifiable",
+          "pacing_and_structure": "Not identifiable",
+          "subtitles_and_text_overlays": "Not identifiable",
+          "closing_frame_and_conversion": "Not identifiable",
+          "frames_extracted": 0,
+          "transcript_available": false,
+          "limitations": "Video file inaccessible or video download disabled; analyzed ad copy and metadata only (did NOT watch video)."
+        },
+        "confidence": 0.75,
+        "evidence": [
+          "Hook copy: \"Ever translated a sentence in your head three times before staying quiet?\"",
+          "Headline: \"Why Smart People Still Hesitate in English\"",
+          "CTA: \"Watch More\""
+        ]
+      },
+      "rubric": {
+        "hook_clarity": {
+          "criterion_key": "hook_clarity",
+          "criterion_name": "A. Hook clarity and attention potential",
+          "score": 17.5,
+          "max_score": 20.0,
+          "rationale": "Evaluated hook specificity, pattern-interrupt phrasing, and opening visual cue.",
+          "evidence": [
+            "Ever translated a sentence in your head three times before staying quiet?"
+          ]
+        },
+        "value_proposition": {
+          "criterion_key": "value_proposition",
+          "criterion_name": "B. Value proposition clarity",
+          "score": 10.5,
+          "max_score": 15.0,
+          "rationale": "Evaluated clarity of product mechanism (AI speaking partner) and tangible outcome.",
+          "evidence": [
+            "Why Smart People Still Hesitate in English"
+          ]
+        },
+        "audience_relevance": {
+          "criterion_key": "audience_relevance",
+          "criterion_name": "C. Audience relevance",
+          "score": 10.5,
+          "max_score": 15.0,
+          "rationale": "Evaluated specificity of Indian learner persona and real-life speaking scenario.",
+          "evidence": [
+            "General English learners in India"
+          ]
+        },
+        "persuasive_structure": {
+          "criterion_key": "persuasive_structure",
+          "criterion_name": "D. Persuasive structure",
+          "score": 10.5,
+          "max_score": 15.0,
+          "rationale": "Evaluated problem -> mechanism -> proof/offer progression.",
+          "evidence": [
+            "Offer: No explicit offer stated",
+            "Angle: Generic Practice Reminder"
+          ]
+        },
+        "cta_clarity": {
+          "criterion_key": "cta_clarity",
+          "criterion_name": "E. CTA clarity",
+          "score": 7.0,
+          "max_score": 10.0,
+          "rationale": "Evaluated presence of explicit button CTA and friction-reducing next step.",
+          "evidence": [
+            "Button CTA: Watch More"
+          ]
+        },
+        "trust_and_proof": {
+          "criterion_key": "trust_and_proof",
+          "criterion_name": "F. Trust and proof",
+          "score": 2.0,
+          "max_score": 10.0,
+          "rationale": "Evaluated demonstrable UI proof, learner transformation story, or social proof.",
+          "evidence": [
+            "Proof type observed: None"
+          ]
+        },
+        "creative_originality": {
+          "criterion_key": "creative_originality",
+          "criterion_name": "G. Creative originality",
+          "score": 6.5,
+          "max_score": 10.0,
+          "rationale": "Evaluated format differentiation and contrast vs generic English-learning ads.",
+          "evidence": [
+            "Format: Video"
+          ]
+        },
+        "message_simplicity": {
+          "criterion_key": "message_simplicity",
+          "criterion_name": "H. Message simplicity",
+          "score": 4.5,
+          "max_score": 5.0,
+          "rationale": "Evaluated scannability, word count balance, and single core takeaway.",
+          "evidence": [
+            "Primary text word count: 36"
+          ]
+        }
+      },
+      "total_creative_score": 69.0,
+      "rank": 6,
+      "delivery_signal": {
+        "has_impression_data": false,
+        "has_spend_data": false,
+        "impressions_range": null,
+        "spend_range": null,
+        "active_days": 10,
+        "longevity_tier": "new_under_14d",
+        "note": "Observed delivery/longevity signals reflect ad run duration or reported ranges only; they do NOT measure conversion rate, ROAS, or CTR."
+      },
+      "analysis_source": "demo_deterministic",
+      "analysis_status": "completed",
+      "error_message": null
+    },
+    {
+      "ad": {
+        "ad_id": "DEMO_MYSIVI_007",
+        "page_name": "MySivi (Synthetic Demo)",
+        "page_id": "DEMO_PAGE_1001",
+        "ad_library_url": "https://www.facebook.com/ads/library/?id=DEMO_MYSIVI_007",
+        "creative_url": "",
+        "format": "image",
+        "primary_text": "[SYNTHETIC DEMO] Improve your English speaking with MySivi app. Practice daily.",
+        "headline": "",
+        "description": "",
+        "cta": "",
+        "start_date": "2026-08-10",
+        "end_date": null,
+        "is_active": true,
+        "platforms": [
+          "facebook"
+        ],
+        "impressions_range": null,
+        "spend_range": null,
+        "media_type": "image",
+        "video_url": null,
+        "image_url": null,
+        "collected_at": "2026-12-11T10:38:09.709504+00:00"
+      },
+      "is_synthetic": true,
+      "source_label": "demo_synthetic",
+      "missing_fields": [
+        "headline",
+        "cta",
+        "creative_url"
+      ],
+      "observed_facts": {
+        "primary_text_present": true,
+        "headline_present": false,
+        "cta_present": false,
+        "media_class": "image",
+        "ocr_extracted": false,
+        "video_coverage": "not_applicable",
+        "missing_fields": [
+          "headline",
+          "cta",
+          "creative_url"
+        ],
+        "limitations": [
+          "No direct image_url provided in scraped record."
+        ]
+      },
+      "analysis": {
+        "ad_id": "DEMO_MYSIVI_007",
+        "hook": "Improve your English speaking with MySivi app.",
+        "body": "Practice daily.",
+        "cta": "Not identifiable",
+        "hook_type": "Benefit / Statement Hook",
+        "marketing_angle": "Generic Practice Reminder",
+        "target_audience": "General English learners in India",
+        "pain_point": "Low spoken English confidence",
+        "value_proposition": "Practice daily.",
+        "emotional_trigger": "Curiosity / Self-improvement",
+        "funnel_stage": "Not identifiable",
+        "proof_type": "None",
+        "offer": "No explicit offer stated",
+        "language": "English",
+        "creative_format": "Static Image",
+        "creative_strengths": [],
+        "creative_weaknesses": [
+          "Opening hook is generic or lacks an immediate pattern interrupt.",
+          "No social proof, learner outcome metric, or live product demo included.",
+          "Missing explicit CTA button text and headline in scraped metadata.",
+          "Observable creative gap: no explicit low-friction trial, assessment, or introductory offer stated in copy.",
+          "Observability limitation (not a creative flaw): No direct image_url provided in scraped record. Campaign metrics (CTR, CPA, conversions) are also unavailable in Meta Ad Library."
+        ],
+        "potential_improvements": [
+          "Open the first line or 3 seconds with a sharp, relatable speaking scenario.",
+          "Add a 5-second AI feedback screen recording or verified learner outcome.",
+          "Ensure headline and clear action-oriented CTA button are configured.",
+          "Test pairing the hook with a concrete micro-offer (e.g., free 3-minute fluency check or first AI session free)."
+        ],
+        "video_insights": {
+          "analysis_coverage": "not_applicable",
+          "opening_3s_hook": "Not identifiable",
+          "visual_hook": "Not identifiable",
+          "scene_changes_and_storytelling": "Not identifiable",
+          "product_demonstration": "Not identifiable",
+          "spoken_cta": "Not identifiable",
+          "on_screen_cta": "Not identifiable",
+          "pacing_and_structure": "Not identifiable",
+          "subtitles_and_text_overlays": "Not identifiable",
+          "closing_frame_and_conversion": "Not identifiable",
+          "frames_extracted": 0,
+          "transcript_available": false,
+          "limitations": ""
+        },
+        "confidence": 0.31,
+        "evidence": [
+          "Hook copy: \"Improve your English speaking with MySivi app.\""
+        ]
+      },
+      "rubric": {
+        "hook_clarity": {
+          "criterion_key": "hook_clarity",
+          "criterion_name": "A. Hook clarity and attention potential",
+          "score": 14.5,
+          "max_score": 20.0,
+          "rationale": "Evaluated hook specificity, pattern-interrupt phrasing, and opening visual cue.",
+          "evidence": [
+            "Improve your English speaking with MySivi app."
+          ]
+        },
+        "value_proposition": {
+          "criterion_key": "value_proposition",
+          "criterion_name": "B. Value proposition clarity",
+          "score": 4.0,
+          "max_score": 15.0,
+          "rationale": "Evaluated clarity of product mechanism (AI speaking partner) and tangible outcome.",
+          "evidence": [
+            "Practice daily."
+          ]
+        },
+        "audience_relevance": {
+          "criterion_key": "audience_relevance",
+          "criterion_name": "C. Audience relevance",
+          "score": 10.5,
+          "max_score": 15.0,
+          "rationale": "Evaluated specificity of Indian learner persona and real-life speaking scenario.",
+          "evidence": [
+            "General English learners in India"
+          ]
+        },
+        "persuasive_structure": {
+          "criterion_key": "persuasive_structure",
+          "criterion_name": "D. Persuasive structure",
+          "score": 10.5,
+          "max_score": 15.0,
+          "rationale": "Evaluated problem -> mechanism -> proof/offer progression.",
+          "evidence": [
+            "Offer: No explicit offer stated",
+            "Angle: Generic Practice Reminder"
+          ]
+        },
+        "cta_clarity": {
+          "criterion_key": "cta_clarity",
+          "criterion_name": "E. CTA clarity",
+          "score": 1.5,
+          "max_score": 10.0,
+          "rationale": "Evaluated presence of explicit button CTA and friction-reducing next step.",
+          "evidence": [
+            "Button CTA: Not identifiable"
+          ]
+        },
+        "trust_and_proof": {
+          "criterion_key": "trust_and_proof",
+          "criterion_name": "F. Trust and proof",
+          "score": 2.0,
+          "max_score": 10.0,
+          "rationale": "Evaluated demonstrable UI proof, learner transformation story, or social proof.",
+          "evidence": [
+            "Proof type observed: None"
+          ]
+        },
+        "creative_originality": {
+          "criterion_key": "creative_originality",
+          "criterion_name": "G. Creative originality",
+          "score": 6.5,
+          "max_score": 10.0,
+          "rationale": "Evaluated format differentiation and contrast vs generic English-learning ads.",
+          "evidence": [
+            "Format: Static Image"
+          ]
+        },
+        "message_simplicity": {
+          "criterion_key": "message_simplicity",
+          "criterion_name": "H. Message simplicity",
+          "score": 3.5,
+          "max_score": 5.0,
+          "rationale": "Evaluated scannability, word count balance, and single core takeaway.",
+          "evidence": [
+            "Primary text word count: 11"
+          ]
+        }
+      },
+      "total_creative_score": 53.0,
+      "rank": 7,
+      "delivery_signal": {
+        "has_impression_data": false,
+        "has_spend_data": false,
+        "impressions_range": null,
+        "spend_range": null,
+        "active_days": 123,
+        "longevity_tier": "long_running_45d_plus",
+        "note": "Observed delivery/longevity signals reflect ad run duration or reported ranges only; they do NOT measure conversion rate, ROAS, or CTR."
+      },
+      "analysis_source": "demo_deterministic",
+      "analysis_status": "completed",
+      "error_message": null
+    }
+  ]
+}

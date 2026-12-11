@@ -1,0 +1,22 @@
+# Environment & secrets
+.env
+.env.local
+
+# Python caches & virtualenvs
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.deepeval/
+.venv/
+venv/
+
+# Node / React dashboard
+dashboard/node_modules/
+dashboard/dist/
+
+# Local SQLite database & transient runs
+data/intelligence.db
+data/raw/*
+data/normalized/*
+!data/demo_ads.json

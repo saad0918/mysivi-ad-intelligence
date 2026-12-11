@@ -1,0 +1,364 @@
+{
+  "name": "02 - MySivi Creative Analysis & Scoring",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "n2-manual-trigger",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [140, 260]
+    },
+    {
+      "parameters": {},
+      "id": "n2-exec-trigger",
+      "name": "Execute Workflow Trigger",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [140, 420],
+      "notes": "Allows Workflow 01 or parent orchestrator to trigger Workflow 02 as a sub-workflow."
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "n2-cfg-backend",
+              "name": "backend_url",
+              "value": "http://backend:8000",
+              "type": "string"
+            },
+            {
+              "id": "n2-cfg-mode",
+              "name": "data_mode",
+              "value": "demo",
+              "type": "string"
+            },
+            {
+              "id": "n2-cfg-gemini",
+              "name": "use_gemini",
+              "value": "={{ ($json.data_mode || 'demo') !== 'demo' }}",
+              "type": "boolean"
+            },
+            {
+              "id": "n2-cfg-exec",
+              "name": "execution_id",
+              "value": "={{ 'n8n_' + $execution.id }}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "id": "n2-config",
+      "name": "Analysis Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [380, 340],
+      "notes": "Set data_mode='live' for live ads or 'demo' for synthetic demo ads. Backend reads GEMINI_API_KEY from its own .env."
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $json.backend_url + '/api/collected/latest?mode=' + $json.data_mode }}",
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "n2-read-ads",
+      "name": "Read Stored Ads",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [600, 340],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "onError": "continueErrorOutput",
+      "notes": "Reads the latest normalized collection for the selected mode. In live mode, strictly refuses synthetic demo data."
+    },
+    {
+      "parameters": {
+        "jsCode": "const payload = $input.first().json;\nconst envelopes = payload.envelopes || [];\nif (!Array.isArray(envelopes) || envelopes.length === 0) {\n  throw new Error('No normalized ad envelopes available to analyse.');\n}\nreturn envelopes.map(env => ({ json: env }));"
+      },
+      "id": "n2-split-items",
+      "name": "Unpack Ad Envelopes",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [820, 320]
+    },
+    {
+      "parameters": {
+        "batchSize": 1,
+        "options": {}
+      },
+      "id": "n2-loop",
+      "name": "Loop Over Ads",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [1040, 320],
+      "notes": "Processes 1 ad per iteration so Gemini free-tier RPM limits and retries are controlled."
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ ($json.ad.media_type || $json.ad.format || '').toLowerCase() }}",
+                    "rightValue": "video",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "video"
+            },
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ ($json.ad.media_type || $json.ad.format || '').toLowerCase() }}",
+                    "rightValue": "image",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "image"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "id": "n2-media-switch",
+      "name": "Media Classification",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [1260, 320],
+      "notes": "Routes ads by media class (video vs image vs carousel/other) for appropriate OCR/frame handling."
+    },
+    {
+      "parameters": {
+        "amount": 2,
+        "unit": "seconds"
+      },
+      "id": "n2-rate-limit",
+      "name": "Rate Limit Wait",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [1500, 320],
+      "notes": "Respects Gemini API free-tier RPM limits between consecutive ad calls."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Analysis Config').item.json.backend_url + '/api/analyze-one' }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ ad: $json.ad, is_synthetic: Boolean($json.is_synthetic), source_label: $json.source_label || ($('Analysis Config').item.json.data_mode === 'demo' ? 'demo_synthetic' : 'apify_live'), use_gemini: Boolean($('Analysis Config').item.json.use_gemini) }) }}",
+        "options": {
+          "timeout": 45000
+        }
+      },
+      "id": "n2-analyze-score",
+      "name": "OCR, Gemini Analysis & Scoring",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1720, 320],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput",
+      "notes": "Executes safe media/OCR extraction, Gemini strict JSON schema validation, and deterministic 100-pt rubric scoring."
+    },
+    {
+      "parameters": {
+        "jsCode": "const rec = $input.first().json;\nif (!rec.ad || !rec.analysis || typeof rec.total_creative_score !== 'number') {\n  throw new Error('Schema validation failed for analysed ad record');\n}\nreturn [{ json: rec }];"
+      },
+      "id": "n2-validate-json",
+      "name": "Validate Output Schema",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1960, 260]
+    },
+    {
+      "parameters": {
+        "jsCode": "const err = $input.first().json;\nreturn [{ json: { _item_error: true, message: err.message || 'Analysis failed for ad item', item: err } }];"
+      },
+      "id": "n2-error-branch",
+      "name": "Log Item Error",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1960, 460]
+    },
+    {
+      "parameters": {
+        "jsCode": "const all = $input.all().map(i => i.json);\nconst records = all.filter(x => !x._item_error && x.ad && x.analysis);\nconst errors = all.filter(x => x._item_error).map(x => String(x.message || 'Unknown item error'));\nreturn [{\n  json: {\n    execution_id: $('Analysis Config').first().json.execution_id,\n    mode: $('Analysis Config').first().json.data_mode,\n    records,\n    errors\n  }\n}];"
+      },
+      "id": "n2-compile-dataset",
+      "name": "Compile Analysed Dataset",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1260, 620]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Analysis Config').first().json.backend_url + '/api/analysis/store' }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "n2-persist-analysis",
+      "name": "Persist Analysed Results",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1500, 620],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "onError": "continueErrorOutput",
+      "notes": "Saves ranked analysed records into SQLite so Workflow 03 can generate PDF, JSON, and CSV outputs."
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "n2-out-wf",
+              "name": "workflow",
+              "value": "02_creative_analysis",
+              "type": "string"
+            },
+            {
+              "id": "n2-out-exec",
+              "name": "execution_id",
+              "value": "={{ $json.execution_summary.execution_id }}",
+              "type": "string"
+            },
+            {
+              "id": "n2-out-count",
+              "name": "ads_analysed",
+              "value": "={{ $json.execution_summary.ads_analysed }}",
+              "type": "number"
+            },
+            {
+              "id": "n2-out-errs",
+              "name": "error_count",
+              "value": "={{ $json.execution_summary.error_count }}",
+              "type": "number"
+            }
+          ]
+        }
+      },
+      "id": "n2-summary",
+      "name": "Analysis Execution Summary",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [1740, 620]
+    },
+    {
+      "parameters": {
+        "jsCode": "const err = $input.first()?.json || {};\nreturn [{\n  json: {\n    status: 'failed',\n    stage: '02_creative_analysis',\n    message: err.message || err.detail || 'Failed to read collected ads or persist analysed results.',\n    timestamp: new Date().toISOString()\n  }\n}];"
+      },
+      "id": "n2-stage-error",
+      "name": "Analysis Error Handler",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [840, 560]
+    },
+    {
+      "parameters": {
+        "content": "## Workflow B: Creative Analysis & Deterministic Scoring\n- Reads the latest normalized batch via `/api/collected/latest?mode=...` (strictly refuses synthetic data in live mode).\n- Loops 1 ad at a time with 2s rate-limit pause and 3x retry.\n- Persists all analysed records to SQLite via `/api/analysis/store` for Workflow C.",
+        "height": 170,
+        "width": 480
+      },
+      "id": "n2-note",
+      "name": "Workflow B Notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [140, 40]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [[{"node": "Analysis Config", "type": "main", "index": 0}]]
+    },
+    "Execute Workflow Trigger": {
+      "main": [[{"node": "Analysis Config", "type": "main", "index": 0}]]
+    },
+    "Analysis Config": {
+      "main": [[{"node": "Read Stored Ads", "type": "main", "index": 0}]]
+    },
+    "Read Stored Ads": {
+      "main": [
+        [{"node": "Unpack Ad Envelopes", "type": "main", "index": 0}],
+        [{"node": "Analysis Error Handler", "type": "main", "index": 0}]
+      ]
+    },
+    "Unpack Ad Envelopes": {
+      "main": [[{"node": "Loop Over Ads", "type": "main", "index": 0}]]
+    },
+    "Loop Over Ads": {
+      "main": [
+        [{"node": "Compile Analysed Dataset", "type": "main", "index": 0}],
+        [{"node": "Media Classification", "type": "main", "index": 0}]
+      ]
+    },
+    "Media Classification": {
+      "main": [
+        [{"node": "Rate Limit Wait", "type": "main", "index": 0}],
+        [{"node": "Rate Limit Wait", "type": "main", "index": 0}],
+        [{"node": "Rate Limit Wait", "type": "main", "index": 0}]
+      ]
+    },
+    "Rate Limit Wait": {
+      "main": [[{"node": "OCR, Gemini Analysis & Scoring", "type": "main", "index": 0}]]
+    },
+    "OCR, Gemini Analysis & Scoring": {
+      "main": [
+        [{"node": "Validate Output Schema", "type": "main", "index": 0}],
+        [{"node": "Log Item Error", "type": "main", "index": 0}]
+      ]
+    },
+    "Validate Output Schema": {
+      "main": [[{"node": "Loop Over Ads", "type": "main", "index": 0}]]
+    },
+    "Log Item Error": {
+      "main": [[{"node": "Loop Over Ads", "type": "main", "index": 0}]]
+    },
+    "Compile Analysed Dataset": {
+      "main": [[{"node": "Persist Analysed Results", "type": "main", "index": 0}]]
+    },
+    "Persist Analysed Results": {
+      "main": [
+        [{"node": "Analysis Execution Summary", "type": "main", "index": 0}],
+        [{"node": "Analysis Error Handler", "type": "main", "index": 0}]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "versionId": "mysivi-wf-02-v2",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": []
+}
